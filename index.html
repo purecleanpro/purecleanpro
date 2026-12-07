@@ -58,7 +58,7 @@ pre{white-space:pre;background:#fff;padding:16px 14px;font:13px/1.5 ui-monospace
 @media print{header,main{display:none!important}#rec.on{position:static;display:block!important;background:none;padding:0}#rec .card{border:0;padding:0;max-width:none}#rec h2,#rec label,#rec .row{display:none!important}}
 .dica{color:var(--mut);margin:-6px 0 12px}
 @media print{#recBox{border:0!important;box-shadow:none!important;width:80mm;font-size:12px;margin:0!important}#recNote{display:none!important}}@page{margin:6mm}
-#aut{position:fixed;inset:0;background:#0008;display:none;align-items:center;justify-content:center;padding:16px;z-index:9}#aut.on{display:flex}#aut .card{max-width:460px;width:100%;margin:0;max-height:92vh;overflow:auto}
+#pdfm{position:fixed;inset:0;background:#0008;display:none;align-items:center;justify-content:center;padding:16px;z-index:12}#pdfm.on{display:flex}#pdfm .card{max-width:560px;width:100%;margin:0}#aut{position:fixed;inset:0;background:#0008;display:none;align-items:center;justify-content:center;padding:16px;z-index:9}#aut.on{display:flex}#aut .card{max-width:460px;width:100%;margin:0;max-height:92vh;overflow:auto}
 th.ct,td.c-n{text-align:center;white-space:nowrap}
 .bd{display:inline-block;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap}
 .bd-ok{background:#dff6ea;color:#0b6b3a}.bd-lo{background:#ffe7c2;color:#8a4b00}
@@ -351,7 +351,7 @@ button.b.sh{width:52px;min-width:52px;height:44px;padding:0;display:inline-flex;
   <label>Tipo de movimento<select id="hTipo"><option value="">Todos</option><option value="e">Só entradas</option><option value="s">Só saídas</option><option value="venda">Vendas</option></select></label>
   <label>Produto<select id="hProd"></select></label></div>
   <div class="fg" id="hDatas" hidden><label>De<input type="date" id="hDe"></label><label>Até<input type="date" id="hAte"></label></div>
-  <div class="row"><button class="b s bord" id="hLimpa">Limpar filtros</button><button class="b" id="hPdf">Baixar histórico em PDF</button></div></div>
+  <div class="row"><button class="b s bord" id="hLimpa">Limpar filtros</button><button class="b w" id="hVerRel">Ver relatório (sem baixar)</button><button class="b s bord" id="hPdf">Baixar histórico em PDF</button></div></div>
  <div class="stats" id="hs"></div>
  <div id="hResumo"></div>
  <div class="card" id="hLista"><div class="tw"><table id="tabHis"><thead><tr><th>Produto</th><th>Movimento</th><th class="ct">Quantidade e valor</th></tr></thead><tbody id="tbHis"></tbody></table></div></div>
@@ -415,6 +415,7 @@ button.b.sh{width:52px;min-width:52px;height:44px;padding:0;display:inline-flex;
  <label>WhatsApp do cliente<input id="recTel" inputmode="tel" placeholder="(11) 99999-9999"></label>
  <div class="row"><button class="b w" id="recWa">Enviar comprovante no WhatsApp</button><button class="b sh" id="recSh" type="button" aria-label="Compartilhar comprovante" title="Compartilhar comprovante"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></button><button class="b s" id="recPr">Imprimir comprovante</button><button class="b s" id="recX">Fechar</button></div></div></div>
 
+<div id="pdfm"><div class="card"><h2 id="pdfmT">Histórico do estoque</h2><div id="pdfmC" style="max-height:58vh;overflow:auto;margin-bottom:12px"></div><div class="row"><button class="b" id="pdfmDl" type="button">Baixar PDF</button><button class="b w" id="pdfmSh" type="button">Compartilhar</button><button class="b s" id="pdfmX" type="button">Fechar</button></div></div></div>
 <div id="aut"><div class="card"><h2>Relatório do dia</h2><p class="dica" id="autInfo"></p><pre id="autTxt" style="white-space:pre-wrap"></pre><div class="row" id="autBt"></div><div class="row" style="margin-top:10px"><button class="b s" id="autX">Fechar</button></div></div></div>
 
 <div id="zm" role="dialog" aria-modal="true" aria-label="Foto do produto"><div class="zm-top"><span id="zmC"></span><button class="zm-x" id="zmX" type="button" aria-label="Fechar">×</button></div><div class="zm-st"><button class="zm-n" id="zmP" type="button" aria-label="Anterior">‹</button><div id="zmImg" style="display:contents"></div><button class="zm-n" id="zmN" type="button" aria-label="Próximo">›</button></div><div class="zm-info"><div><b id="zmR"></b><span class="m" id="zmM"></span></div><div style="text-align:right"><strong id="zmV"></strong><span class="bd" id="zmE"></span></div></div></div>
@@ -681,14 +682,20 @@ function movs(){const L=[];
 function hisFiltro(){const per=$('#hPer').value,t=$('#hTipo').value,pr=$('#hProd').value,hoje=dkey(Date.now());let de='',ate='';
  if(per=='hoje')de=ate=hoje;else if(per=='7')de=dkey(Date.now()-6*864e5);else if(per=='mes')de=hoje.slice(0,8)+'01';else if(per=='datas'){de=$('#hDe').value;ate=$('#hAte').value}
  return movs().filter(m=>{const d=dkey(m.ts);return(!de||d>=de)&&(!ate||d<=ate)&&(!pr||m.pid==pr)&&(!t||(t=='e'?m.q>0:t=='s'?m.q<0:m.c==t))})}
-const hisRes=L=>({en:L.filter(m=>m.q>0).reduce((a,m)=>a+m.q,0),sa:-L.filter(m=>m.q<0).reduce((a,m)=>a+m.q,0),ga:L.filter(m=>m.c=='compra').reduce((a,m)=>a+m.v,0),ve:L.filter(m=>m.c=='venda').reduce((a,m)=>a+m.v,0)-L.filter(m=>m.c=='cancel').reduce((a,m)=>a+m.v,0)});
+const hisRes=L=>({en:L.filter(m=>m.q>0).reduce((a,m)=>a+m.q,0),sa:-L.filter(m=>m.q<0).reduce((a,m)=>a+m.q,0),ga:L.filter(m=>m.c=='compra'||m.c=='cadastro').reduce((a,m)=>a+m.v,0),ve:L.filter(m=>m.c=='venda').reduce((a,m)=>a+m.v,0)-L.filter(m=>m.c=='cancel').reduce((a,m)=>a+m.v,0)});
 const qtHist=m=>(m.q>0?'Entrou: ':m.c=='venda'?'Vendido: ':'Saiu: ')+Math.abs(m.q);
-const temVal=m=>['compra','venda','cancel'].includes(m.c)&&m.v>0;
+const temVal=m=>['compra','cadastro','venda','cancel'].includes(m.c)&&m.v>0;
 const sit=x=>!x.p?'Produto excluído':x.p.qtd<x.p.ideal?'Comprar mais: '+(x.p.ideal-x.p.qtd):'Estoque bom';
+function hisRelHtml(){const L=hisFiltro(),r=hisRes(L),o=x=>$(x).selectedOptions[0].text,rs=$('#hVer').value=='resumo';
+ const per=o('#hPer')+($('#hPer').value=='datas'?' ('+($('#hDe').value||'início')+' a '+($('#hAte').value||'hoje')+')':'');
+ let h=`<h3 style="margin:0">${esc(loja())}</h3><p class="dica" style="margin:2px 0 6px">Histórico do estoque - ${esc(o('#hVer'))}<br>Período: ${esc(per)} · Tipo: ${esc(o('#hTipo'))} · Produto: ${esc(o('#hProd'))}</p><p style="margin:0 0 10px;font-size:14px">Entraram: <b>${r.en}</b> · Saíram: <b>${r.sa}</b><br>Compras: <b>${R(r.ga)}</b> · Vendido: <b>${R(r.ve)}</b></p>`;
+ if(rs)h+=hisProd(L).map(x=>`<div class="cl" style="display:block"><b>${esc(x.ref)}</b> <small>${esc(x.marca)}</small><br><small>${x.ini!==undefined?'Começou com '+x.ini+' · ':''}Entraram +${x.en} · Saíram −${x.sa}${x.fim!==undefined?' · Ficou com '+x.fim:''}<br>${sit(x)} · Compras ${R(x.ga)} · Vendas ${R(x.ve)}</small></div>`).join('');
+ else h+=L.map(m=>`<div style="border-top:1px solid var(--line);padding:8px 0;font-size:13px"><div style="display:flex;justify-content:space-between;gap:8px"><b>${esc(m.ref)}</b><b>${temVal(m)?R(m.v):''}</b></div><small style="display:block;color:var(--mut)">${esc(m.t)} · ${dt(m.ts)}</small><small style="display:block">${qtHist(m)}${m.dep!==undefined?' · Em estoque: '+m.dep:''}</small></div>`).join('');
+ if(!L.length)h+='<div class="vazio">Nenhuma movimentação encontrada.</div>';return h}
 function hisProd(L){const g={};L.forEach(m=>{const k=m.pid||m.ref;(g[k]=g[k]||[]).push(m)});const full=!$('#hTipo').value,sm=(a,f)=>a.filter(f).reduce((t,m)=>t+m.v,0);
  return Object.keys(g).map(k=>{const a=g[k];return{pid:a[0].pid,ref:a[0].ref,marca:a[0].marca||'',p:db.prods.find(x=>x.id==a[0].pid),
   en:a.filter(m=>m.q>0).reduce((t,m)=>t+m.q,0),sa:-a.filter(m=>m.q<0).reduce((t,m)=>t+m.q,0),
-  ini:full?a[a.length-1].antes:undefined,fim:full?a[0].dep:undefined,ga:sm(a,m=>m.c=='compra'),ve:sm(a,m=>m.c=='venda')-sm(a,m=>m.c=='cancel')}}).sort((x,y)=>x.ref.localeCompare(y.ref))}
+  ini:full?a[a.length-1].antes:undefined,fim:full?a[0].dep:undefined,ga:sm(a,m=>m.c=='compra'||m.c=='cadastro'),ve:sm(a,m=>m.c=='venda')-sm(a,m=>m.c=='cancel')}}).sort((x,y)=>x.ref.localeCompare(y.ref))}
 const cardProd=x=>{const p=x.p,lo=p&&p.qtd<p.ideal,pct=p?Math.min(100,Math.round(p.qtd/Math.max(1,p.ideal)*100)):0,full=x.ini!==undefined;
  return `<div class="pcard"><div class="pc-top">${p?img(p):'<div class="ph"></div>'}<div><b>${esc(x.ref)}</b><small>${esc(x.marca)}</small></div><span class="bd ${!p||lo?'bd-lo':'bd-ok'}">${sit(x)}</span></div>
  <div class="pc-nums"${full?'':' style="grid-template-columns:repeat(2,1fr)"'}>${full?`<div><span>Começou com</span><b>${x.ini}</b></div>`:''}<div class="g"><span>Entraram</span><b>+${x.en}</b></div><div class="o"><span>Saíram</span><b>−${x.sa}</b></div>${full?`<div><span>Ficou com</span><b>${x.fim}</b></div>`:''}</div>
@@ -709,7 +716,7 @@ function rHisEst(){const v=$('#hProd').value;
 function verHis(id){hModo='est';show('hist');$('#hVer').value='lista';$('#hPer').value='tudo';$('#hTipo').value='';$('#hProd').value=id;rHis()}
 ['hVer','hPer','hTipo','hProd','hDe','hAte'].forEach(k=>$('#'+k).onchange=rHis);
 $('#hLimpa').onclick=()=>{$('#hPer').value='tudo';$('#hTipo').value='';$('#hProd').value='';$('#hDe').value=$('#hAte').value='';rHis()};
-$('#hPdf').onclick=()=>{const L=hisFiltro(),r=hisRes(L),tr=(t,n)=>String(t).slice(0,n),o=x=>$(x).selectedOptions[0].text,rs=$('#hVer').value=='resumo';
+function hisPdfBlob(){const L=hisFiltro(),r=hisRes(L),tr=(t,n)=>String(t).slice(0,n),o=x=>$(x).selectedOptions[0].text,rs=$('#hVer').value=='resumo';
  const per=o('#hPer')+($('#hPer').value=='datas'?' ('+($('#hDe').value||'início')+' a '+($('#hAte').value||'hoje')+')':'');
  const rows=[{s:18,b:1,c:[[40,tr(loja(),40)]]},{s:11,g:2,c:[[40,'Histórico do estoque - '+o('#hVer')]]},
  {s:9,g:6,c:[[40,'Período: '+per+'   Tipo: '+o('#hTipo')+'   Produto: '+tr(o('#hProd'),28)]]},
@@ -722,7 +729,8 @@ $('#hPdf').onclick=()=>{const L=hisFiltro(),r=hisRes(L),tr=(t,n)=>String(t).slic
  else{rows.push({b:1,s:9,g:12,c:[[40,'Data'],[128,'Produto'],[222,'Movimento'],[360,'Quantidade'],[440,'Em estoque'],[505,'Valor']]});
   L.forEach(m=>rows.push({s:9,c:[[40,dt(m.ts)],[128,tr(m.ref,16)],[222,tr(m.t,27)],[360,qtHist(m)],[440,m.dep!==undefined?String(m.dep):'-'],[505,temVal(m)?money(m.v):'-']]}));
   if(!L.length)rows.push({c:[[40,'Nenhuma movimentação encontrada.']]})}
- baixa(mkPdf(rows),'historico-estoque-'+dkey(Date.now())+'.pdf')};
+ return mkPdf(rows)}
+$('#hPdf').onclick=()=>{const f=pdfPronto();baixa(f,f.name)};
 
 /* ===== FIADO (Fiado Pro integrado ao sistema) ===== */
 const FP=(function(){
@@ -1986,6 +1994,11 @@ function aviso(txt,manual,nomes){
  $('#autBt').innerHTML=manual.map((o,i)=>`<button class="b w" data-i="${i}">Enviar para ${esc(o.nome)}</button>`).join('');
  $$('#autBt button').forEach(b=>b.onclick=()=>wa(manual[b.dataset.i].tel,txt));
  $('#aut').classList.add('on')}
+function pdfPronto(){const n='historico-estoque-'+dkey(Date.now())+'.pdf';return new File([hisPdfBlob()],n,{type:'application/pdf'})}
+$('#pdfmDl').onclick=()=>{const f=pdfPronto();baixa(f,f.name)};
+$('#pdfmSh').onclick=()=>compartilhar(pdfPronto(),'Histórico do estoque',false);
+$('#pdfmX').onclick=()=>$('#pdfm').classList.remove('on');
+$('#hVerRel').onclick=()=>{$('#pdfmC').innerHTML=hisRelHtml();$('#pdfm').classList.add('on')};
 $('#autX').onclick=()=>$('#aut').classList.remove('on');
 $('#burger').onclick=()=>document.body.classList.add('menu');
 $('#ov').onclick=()=>document.body.classList.remove('menu');
