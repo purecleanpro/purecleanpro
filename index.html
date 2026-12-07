@@ -682,9 +682,9 @@ function movs(){const L=[];
 function hisFiltro(){const per=$('#hPer').value,t=$('#hTipo').value,pr=$('#hProd').value,hoje=dkey(Date.now());let de='',ate='';
  if(per=='hoje')de=ate=hoje;else if(per=='7')de=dkey(Date.now()-6*864e5);else if(per=='mes')de=hoje.slice(0,8)+'01';else if(per=='datas'){de=$('#hDe').value;ate=$('#hAte').value}
  return movs().filter(m=>{const d=dkey(m.ts);return(!de||d>=de)&&(!ate||d<=ate)&&(!pr||m.pid==pr)&&(!t||(t=='e'?m.q>0:t=='s'?m.q<0:m.c==t))})}
-const hisRes=L=>({en:L.filter(m=>m.q>0).reduce((a,m)=>a+m.q,0),sa:-L.filter(m=>m.q<0).reduce((a,m)=>a+m.q,0),ga:L.filter(m=>m.c=='compra'||m.c=='cadastro').reduce((a,m)=>a+m.v,0),ve:L.filter(m=>m.c=='venda').reduce((a,m)=>a+m.v,0)-L.filter(m=>m.c=='cancel').reduce((a,m)=>a+m.v,0)});
+const hisRes=L=>({en:L.filter(m=>m.q>0).reduce((a,m)=>a+m.q,0),sa:-L.filter(m=>m.q<0).reduce((a,m)=>a+m.q,0),ga:L.filter(m=>m.c=='compra').reduce((a,m)=>a+m.v,0),ve:L.filter(m=>m.c=='venda').reduce((a,m)=>a+m.v,0)-L.filter(m=>m.c=='cancel').reduce((a,m)=>a+m.v,0)});
 const qtHist=m=>(m.q>0?'Entrou: ':m.c=='venda'?'Vendido: ':'Saiu: ')+Math.abs(m.q);
-const temVal=m=>['compra','cadastro','venda','cancel'].includes(m.c)&&m.v>0;
+const temVal=m=>['compra','venda','cancel'].includes(m.c)&&m.v>0;
 const sit=x=>!x.p?'Produto excluído':x.p.qtd<x.p.ideal?'Comprar mais: '+(x.p.ideal-x.p.qtd):'Estoque bom';
 function hisRelHtml(){const L=hisFiltro(),r=hisRes(L),o=x=>$(x).selectedOptions[0].text,rs=$('#hVer').value=='resumo';
  const per=o('#hPer')+($('#hPer').value=='datas'?' ('+($('#hDe').value||'início')+' a '+($('#hAte').value||'hoje')+')':'');
@@ -695,7 +695,7 @@ function hisRelHtml(){const L=hisFiltro(),r=hisRes(L),o=x=>$(x).selectedOptions[
 function hisProd(L){const g={};L.forEach(m=>{const k=m.pid||m.ref;(g[k]=g[k]||[]).push(m)});const full=!$('#hTipo').value,sm=(a,f)=>a.filter(f).reduce((t,m)=>t+m.v,0);
  return Object.keys(g).map(k=>{const a=g[k];return{pid:a[0].pid,ref:a[0].ref,marca:a[0].marca||'',p:db.prods.find(x=>x.id==a[0].pid),
   en:a.filter(m=>m.q>0).reduce((t,m)=>t+m.q,0),sa:-a.filter(m=>m.q<0).reduce((t,m)=>t+m.q,0),
-  ini:full?a[a.length-1].antes:undefined,fim:full?a[0].dep:undefined,ga:sm(a,m=>m.c=='compra'||m.c=='cadastro'),ve:sm(a,m=>m.c=='venda')-sm(a,m=>m.c=='cancel')}}).sort((x,y)=>x.ref.localeCompare(y.ref))}
+  ini:full?a[a.length-1].antes:undefined,fim:full?a[0].dep:undefined,ga:sm(a,m=>m.c=='compra'),ve:sm(a,m=>m.c=='venda')-sm(a,m=>m.c=='cancel')}}).sort((x,y)=>x.ref.localeCompare(y.ref))}
 const cardProd=x=>{const p=x.p,lo=p&&p.qtd<p.ideal,pct=p?Math.min(100,Math.round(p.qtd/Math.max(1,p.ideal)*100)):0,full=x.ini!==undefined;
  return `<div class="pcard"><div class="pc-top">${p?img(p):'<div class="ph"></div>'}<div><b>${esc(x.ref)}</b><small>${esc(x.marca)}</small></div><span class="bd ${!p||lo?'bd-lo':'bd-ok'}">${sit(x)}</span></div>
  <div class="pc-nums"${full?'':' style="grid-template-columns:repeat(2,1fr)"'}>${full?`<div><span>Começou com</span><b>${x.ini}</b></div>`:''}<div class="g"><span>Entraram</span><b>+${x.en}</b></div><div class="o"><span>Saíram</span><b>−${x.sa}</b></div>${full?`<div><span>Ficou com</span><b>${x.fim}</b></div>`:''}</div>
