@@ -57,7 +57,7 @@ pre{white-space:pre;background:#fff;padding:16px 14px;font:13px/1.5 ui-monospace
 @media(max-width:860px){.vg{grid-template-columns:1fr}main{padding:12px}}
 @media print{header,main{display:none!important}#rec.on{position:static;display:block!important;background:none;padding:0}#rec .card{border:0;padding:0;max-width:none}#rec h2,#rec label,#rec .row{display:none!important}}
 .dica{color:var(--mut);margin:-6px 0 12px}
-@media print{#recBox{border:0!important;box-shadow:none!important;width:80mm;font-size:12px;margin:0!important}#recNote{display:none!important}}@page{margin:6mm}
+@media print{#recBox{border:0!important;box-shadow:none!important;width:80mm;font-size:15px;margin:0!important}#recNote{display:none!important}}@page{margin:6mm}
 #pdfm{position:fixed;inset:0;background:#0008;display:none;align-items:center;justify-content:center;padding:16px;z-index:12}#pdfm.on{display:flex}#pdfm .card{max-width:560px;width:100%;margin:0}#aut{position:fixed;inset:0;background:#0008;display:none;align-items:center;justify-content:center;padding:16px;z-index:9}#aut.on{display:flex}#aut .card{max-width:460px;width:100%;margin:0;max-height:92vh;overflow:auto}
 th.ct,td.c-n{text-align:center;white-space:nowrap}
 .bd{display:inline-block;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap}
@@ -104,7 +104,7 @@ td.h-q{text-align:center}
 .pcard>small{display:block;color:var(--mut)}
 .ic{width:22px;height:22px;flex:none}
 .top{position:sticky;top:0;z-index:5;background:#055a73;color:#fff;display:flex;align-items:center;gap:12px;padding:10px 14px}
-#burger{background:none;border:2px solid rgba(255,255,255,.7);border-radius:10px;color:#fff;padding:6px;cursor:pointer;display:flex}
+#voltar{background:none;border:2px solid rgba(255,255,255,.7);border-radius:10px;color:#fff;padding:6px;cursor:pointer;display:flex}#voltar[hidden]{display:none}#burger{background:none;border:2px solid rgba(255,255,255,.7);border-radius:10px;color:#fff;padding:6px;cursor:pointer;display:flex}
 #topTit{font-size:18px;font-weight:700}
 #ov{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:15;display:none}body.menu #ov{display:block}
 #side{position:fixed;top:0;left:0;bottom:0;width:300px;max-width:86vw;background:#06485e;color:#fff;z-index:20;display:flex;flex-direction:column;transform:translateX(-100%);transition:transform .2s;overflow-y:auto}
@@ -128,17 +128,22 @@ body.menu #side{transform:none}
 .pz-lg{flex:1;min-width:210px}.pz-lg>div{display:grid;grid-template-columns:14px 1fr auto 44px;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
 .pz-lg i{width:12px;height:12px;border-radius:4px}.pz-lg span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pz-lg em{font-style:normal;color:var(--mut);text-align:right;font-size:13px}
 .pz-ch{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.cupom{background:#fff;color:#111;font:700 13px/1.45 "Courier New",Courier,"Liberation Mono",monospace;width:300px;max-width:100%;margin:0 auto 14px;padding:18px 16px;border-top:3px solid #8fd0e0;border-bottom:3px solid #8fd0e0;box-shadow:0 0 0 1px var(--line)}
-.cp-t{font:700 21px/1.2 Georgia,"Times New Roman",serif;text-align:center;letter-spacing:.5px;text-transform:uppercase}
+.cupom{background:#fff;color:#111;font:700 16px/1.45 "Courier New",Courier,"Liberation Mono",monospace;width:340px;max-width:100%;margin:0 auto 14px;padding:18px 16px;border-top:3px solid #8fd0e0;border-bottom:3px solid #8fd0e0;box-shadow:0 0 0 1px var(--line)}
+.cp-t{font:700 26px/1.2 Georgia,"Times New Roman",serif;text-align:center;letter-spacing:.5px;text-transform:uppercase}
 .cp-s{text-align:center;font-style:italic;font-family:Georgia,"Times New Roman",serif;margin-top:2px}
-.cp-k{text-align:center;font-weight:700;letter-spacing:2px;margin-top:10px}.cp-n{text-align:center;font-size:11px;color:#555}
+.cp-k{text-align:center;font-weight:700;letter-spacing:2px;margin-top:10px}.cp-n{text-align:center;font-size:13px;color:#555}
 .cp-x{margin:8px 0 0;text-align:center;font-weight:700;border:2px solid #b3261e;color:#b3261e;padding:3px}
 .cp-hr{border-top:2px solid #333;margin:10px 0}.cp-r{display:flex;justify-content:space-between;gap:10px}
-.cp-i{font-weight:700;margin-top:4px}.cp-tot{font-size:17px;font-weight:700}
+.cp-i{font-weight:700;margin-top:4px}.cp-tot{font-size:21px;font-weight:700}.cp-neg{color:#d00000}
 .cp-f{text-align:center;font-style:italic;font-family:Georgia,"Times New Roman",serif}
 .cupom,.cupom *{font-weight:700}
 .b.ico{display:inline-flex;align-items:center;justify-content:center;padding:10px 14px}
 .hero{position:relative;background:linear-gradient(135deg,#055a73 0%,#0a7f9c 100%);color:#fff;border-radius:26px;padding:22px 18px 18px;margin-bottom:16px;text-align:center;overflow:hidden}
+.meio{display:grid;grid-template-rows:1fr 1fr;gap:12px;min-height:calc(100vh - 96px);min-height:calc(100dvh - 96px);margin-bottom:14px}.meio>*{min-width:0}.pgd h2{margin:0 0 6px;font-size:18px}.pgd-r{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-top:1px solid var(--line)}.pgd-r:first-of-type{border-top:0}.pgd-r b{display:block}.pgd-r>div:last-child{text-align:right}.pgd-r small{display:block;color:var(--mut);font-size:12.5px}.pgd-r small.g{color:var(--ok)}.fiw{cursor:pointer}#car{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-bottom:4px;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}#car::-webkit-scrollbar{display:none}#car>*{flex:0 0 100%;min-width:0;scroll-snap-align:center;display:flex}#car .hero{flex:1;width:100%;margin:0;display:flex;flex-direction:column;justify-content:center}
+#dots{display:flex;justify-content:center;gap:10px;margin:8px 0 14px}#dots i{width:10px;height:10px;border-radius:50%;background:rgba(5,90,115,.28);cursor:pointer;transition:.2s}#dots i.on{background:#055a73;width:24px;border-radius:6px}
+.meio.um{grid-template-rows:1fr;min-height:0}.meio.um .hero{padding-bottom:20px}.pg-g{grid-template-columns:1fr 1fr;margin-top:14px}.pg-g div{padding:10px 6px}.pg-g small{display:block;color:#bff6ff;font-size:12px;margin-top:1px}.meio #hero,.meio .fiw{display:flex}.fiw{cursor:pointer}.meio .hero{flex:1;width:100%;margin:0;display:flex;flex-direction:column;justify-content:center}
+.fi{margin:0;display:flex;flex-direction:column;cursor:pointer;padding:14px}.fi-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}.fi-h h2{margin:0;font-size:18px}.fi-h small{color:var(--mut);font-size:12px}.fi-g{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:10px}
+.fi-t{background:#eefafd;border:1px solid var(--line);border-radius:14px;padding:8px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;min-width:0}.fi-t span{font-size:12.5px;color:var(--mut)}.fi-t b{font-size:clamp(16px,5.2vw,22px);color:var(--ink);overflow-wrap:anywhere}.fi-t small{font-size:11px;color:var(--mut);margin-top:2px}.fi-t.g b{color:var(--ok)}.fi-t.r b{color:var(--bad)}
 .hero::after{content:"";position:absolute;right:-50px;top:-60px;width:190px;height:190px;border-radius:50%;background:rgba(47,208,236,.18)}
 .hero>*{position:relative;z-index:1}
 .eye{position:absolute;z-index:3;right:14px;top:14px;background:rgba(255,255,255,.14);border:0;color:#7ff0ff;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer}
@@ -237,7 +242,8 @@ body.menu #side{transform:none}
 .pkl .pk-m{color:var(--mut);font-size:13px;line-height:1.3}
 .pkl .pk-pr{color:var(--blue);font-size:18px;margin-top:2px}
 .pkl .pk-n{margin:6px 0 2px}
-.pkl .ac{padding-top:8px}
+.pkl .ac{padding-top:8px}.pk .ac .rp{flex:1 1 100%;order:-1;font-size:14px;padding:9px 8px}
+#rep{position:fixed;inset:0;background:#0008;display:none;align-items:center;justify-content:center;padding:16px;z-index:12}#rep.on{display:flex}#rep .card{max-width:460px;width:100%;margin:0}
 button.b.h-nv{width:100%;margin-top:12px;background:#2fd2ec;color:#06485f;font-weight:800;display:flex;align-items:center;justify-content:center;gap:10px}.h-nv svg{width:22px;height:22px}
 .h-pr{display:flex;align-items:center;gap:10px}.h-pr>div{min-width:0}.h-th{flex:none;width:56px;height:56px;border-radius:10px;overflow:hidden;background:#fff;border:1px solid var(--line);display:block}.h-th img,.h-th .ph,.h-th svg{width:100%;height:100%;object-fit:cover;display:block}
 .hx{margin-top:8px}.hx button{padding:8px 16px;min-height:0}
@@ -275,7 +281,7 @@ button.b.sh{width:52px;min-width:52px;height:44px;padding:0;display:inline-flex;
 .lc-vi small{display:block;color:var(--mut);font-size:12px}.lc-vi small.g{color:var(--ok);font-weight:600}
 [hidden]{display:none!important}
 #fpPrint{display:none}#fpPrint .r{display:flex;justify-content:space-between}#fpPrint hr{border:0;border-top:1px dashed #000;margin:8px 0}#fpPrint h3{text-align:center;margin:0 0 4px}
-@media print{body.fpp>*:not(#fpPrint){display:none!important}body.fpp #fpPrint{display:block!important;color:#000;background:#fff;font:14px/1.5 monospace;width:80mm;margin:0 auto;padding:6mm}body.fpp{padding-left:0!important;background:#fff!important}}
+@media print{body.fpp>*:not(#fpPrint){display:none!important}body.fpp #fpPrint{display:block!important;color:#000;background:#fff;font:17px/1.5 monospace;width:80mm;margin:0 auto;padding:6mm}body.fpp{padding-left:0!important;background:#fff!important}}
 </style>
 </head><body>
 <div id="ov"></div>
@@ -285,11 +291,12 @@ button.b.sh{width:52px;min-width:52px;height:44px;padding:0;display:inline-flex;
  <div class="sd-send"><button class="b" id="btnRel"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>Enviar relatório do dia</button></div>
  <button class="sd-ban" id="bkBan"><span><b>Faça o backup</b><small>Exporte seus dados e fotos</small></span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
 </aside>
-<header class="top"><button id="burger" aria-label="Abrir menu"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button><span id="topTit">Início</span></header>
+<header class="top"><button id="burger" aria-label="Abrir menu"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button><button id="voltar" type="button" aria-label="Voltar" hidden><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><span id="topTit">Início</span></header>
 <main>
 
 <section id="inicio">
- <div id="hero"></div>
+ <div id="car"><div id="hero"></div><div id="fiBox" class="fiw"></div><div id="pgBox" class="fiw"></div></div>
+ <div id="dots" role="tablist" aria-label="Cartões"><i class="on" data-i="0" role="tab" aria-label="Vendas"></i><i data-i="1" role="tab" aria-label="Fiado"></i><i data-i="2" role="tab" aria-label="Vendido no mês"></i></div>
  <div class="card" id="guia" hidden><h2>Bem-vindo! Comece assim</h2><p style="margin:0">1. Vá em <b>Cadastrar produtos</b> e cadastre o que você vende.<br>2. Em <b>Vender</b>, toque no produto, escolha o pagamento e finalize.<br>3. Em <b>Estoque</b>, veja o que tem e o que precisa comprar.</p></div>
  <div class="card" id="estCard"></div>
 </section>
@@ -329,17 +336,14 @@ button.b.sh{width:52px;min-width:52px;height:44px;padding:0;display:inline-flex;
   <div style="margin-bottom:10px"><span style="font-size:13px;color:var(--mut)">Foto do produto</span>
    <div class="row" style="margin-top:4px"><label class="b s bord" style="margin:0;cursor:pointer">Tirar foto<input type="file" id="fotoCam" accept="image/*" capture="environment" hidden></label><label class="b s bord" style="margin:0;cursor:pointer">Escolher da galeria ou arquivos<input type="file" id="foto" accept="image/*" hidden></label></div></div><div id="pv"></div>
   <div class="row" style="margin-top:12px"><button class="b" type="submit">Salvar produto</button><button class="b s" type="button" id="cancel">Cancelar</button></div></form></div>
- <div class="card"><h2>Chegou mercadoria?</h2><p class="dica">Registre aqui para somar no estoque.</p>
- <div class="fg"><label>Produto<select id="eP"></select></label><label>Quantidade recebida<input id="eQ" type="number" min="1" step="1"></label><label>Novo valor de compra (opcional)<input id="eC" class="mny" inputmode="numeric" placeholder="0,00" autocomplete="off"></label></div>
- <button class="b" id="eBtn" type="button">Registrar entrada</button><div id="eH" style="margin-top:12px"></div></div>
- <h2 style="margin:6px 2px 4px">Produtos cadastrados</h2><p class="dica" id="uso" style="margin:0 2px 12px"></p><div class="pgrid" id="tbProd"></div>
+ <h2 style="margin:6px 2px 4px">Produtos cadastrados</h2><p class="dica" id="uso" style="margin:0 2px 8px"></p><input id="buscaProd" type="search" placeholder="🔎 Buscar produto (referência, marca ou descrição)" autocomplete="off" style="margin-bottom:12px"><div class="pgrid" id="tbProd"></div>
 </section>
 
 <section id="rel">
  <div class="card"><p class="dica">Veja o que foi vendido em cada dia e mande o resumo para os proprietários.</p><div class="row"><label style="margin:0">Data<input type="date" id="dia"></label></div>
  <div class="stats" id="rs" style="margin-top:14px"></div>
  <h2>Enviar relatório aos proprietários</h2><div class="row" id="envDonos"></div></div>
- <div class="card"><h2>Vendas do dia</h2><div class="tw"><table id="tabVen"><thead><tr><th>Hora</th><th>Cliente</th><th>Itens</th><th>Pagamento</th><th>Total</th><th>Ações</th></tr></thead><tbody id="tbVen"></tbody></table></div></div>
+ <div class="card"><h2>Vendas do dia</h2><p class="dica" id="relDia" style="margin:0 0 8px;font-weight:700"></p><input id="buscaVen" type="search" placeholder="🔎 Buscar por cliente ou produto" autocomplete="off" style="margin-bottom:10px"><div class="tw"><table id="tabVen"><thead><tr><th>Hora</th><th>Cliente</th><th>Itens</th><th>Pagamento</th><th>Total</th><th>Ações</th></tr></thead><tbody id="tbVen"></tbody></table></div></div>
 </section>
 
 <section id="hist">
@@ -350,6 +354,7 @@ button.b.sh{width:52px;min-width:52px;height:44px;padding:0;display:inline-flex;
   <label>Período<select id="hPer"><option value="tudo">Tudo</option><option value="hoje">Hoje</option><option value="7">Últimos 7 dias</option><option value="mes">Este mês</option><option value="datas">Escolher datas</option></select></label>
   <label>Tipo de movimento<select id="hTipo"><option value="">Todos</option><option value="e">Só entradas</option><option value="s">Só saídas</option><option value="venda">Vendas</option></select></label>
   <label>Produto<select id="hProd"></select></label></div>
+  <label>Buscar produto<input id="hBusca" type="search" placeholder="Referência ou marca" autocomplete="off"></label>
   <div class="fg" id="hDatas" hidden><label>De<input type="date" id="hDe"></label><label>Até<input type="date" id="hAte"></label></div>
   <div class="row"><button class="b s bord" id="hLimpa">Limpar filtros</button><button class="b w" id="hVerRel">Ver relatório (sem baixar)</button><button class="b s bord" id="hPdf">Baixar histórico em PDF</button></div></div>
  <div class="stats" id="hs"></div>
@@ -367,12 +372,13 @@ button.b.sh{width:52px;min-width:52px;height:44px;padding:0;display:inline-flex;
   <label>Mensagem no início (opcional)<input id="kMsg" placeholder="Ex.: Olá! Veja nossos produtos:"></label>
   <label style="display:flex;gap:8px;align-items:center;color:inherit"><input type="checkbox" id="kEst" style="width:auto;margin:0" checked> Mostrar a quantidade disponível</label>
   <div class="row"><button class="b" id="kVit" type="button">Mostrar ao cliente</button><button class="b s bord" id="kTodos" type="button">Marcar todos</button><button class="b s bord" id="kNenhum" type="button">Desmarcar todos</button></div></div>
- <div class="pgrid" id="kLista"></div>
+ <input id="buscaCat" type="search" placeholder="🔎 Buscar produto" autocomplete="off" style="margin:0 0 12px"><div class="pgrid" id="kLista"></div>
  <div class="card"><h2>Prévia da mensagem</h2><pre id="kPrev" style="white-space:pre-wrap;width:auto;margin:0 0 14px"></pre>
   <div class="row"><button class="b w" id="kWa">Enviar texto pelo WhatsApp</button><button class="b" id="kPdf">Baixar catálogo em PDF</button><button class="b" id="kSh" hidden>Compartilhar PDF</button></div>
   <p class="dica" style="margin:10px 0 0">O botão do WhatsApp envia só texto. Para mandar com fotos, baixe o PDF e anexe na conversa (no celular, use Compartilhar PDF).</p></div>
 </section>
 
+<section id="pgdia"><div id="pgdiaBox"></div></section>
 <section id="cfg">
  <div class="card"><h2>Loja</h2><label>Nome da loja (aparece nos relatórios)<input id="loja"></label>
   <label>Slogan (aparece no topo e no comprovante)<input id="slg" placeholder="Ex.: Qualidade que você confia"></label>
@@ -415,6 +421,7 @@ button.b.sh{width:52px;min-width:52px;height:44px;padding:0;display:inline-flex;
  <label>WhatsApp do cliente<input id="recTel" inputmode="tel" placeholder="(11) 99999-9999"></label>
  <div class="row"><button class="b w" id="recWa">Enviar comprovante no WhatsApp</button><button class="b sh" id="recSh" type="button" aria-label="Compartilhar comprovante" title="Compartilhar comprovante"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></button><button class="b s" id="recPr">Imprimir comprovante</button><button class="b s" id="recX">Fechar</button></div></div></div>
 
+<div id="rep"><div class="card"><h2>Repor estoque</h2><p class="dica" id="repInfo"></p><div class="fg"><label>Quantidade recebida<input id="repQ" type="number" min="1" step="1" inputmode="numeric"></label><label>Novo valor de compra (opcional)<input id="repC" class="mny" inputmode="numeric" placeholder="0,00" autocomplete="off"></label></div><div class="row"><button class="b" id="repOk" type="button">Registrar entrada</button><button class="b s" id="repX" type="button">Cancelar</button></div></div></div>
 <div id="pdfm"><div class="card"><h2 id="pdfmT">Histórico do estoque</h2><div id="pdfmC" style="max-height:58vh;overflow:auto;margin-bottom:12px"></div><div class="row"><button class="b" id="pdfmDl" type="button">Baixar PDF</button><button class="b w" id="pdfmSh" type="button">Compartilhar</button><button class="b s" id="pdfmX" type="button">Fechar</button></div></div></div>
 <div id="aut"><div class="card"><h2>Relatório do dia</h2><p class="dica" id="autInfo"></p><pre id="autTxt" style="white-space:pre-wrap"></pre><div class="row" id="autBt"></div><div class="row" style="margin-top:10px"><button class="b s" id="autX">Fechar</button></div></div></div>
 
@@ -454,11 +461,32 @@ document.addEventListener('input',e=>{if(e.target.classList&&e.target.classList.
 
 
 /* navegação */
-function show(t){$$('section').forEach(s=>s.classList.toggle('on',s.id==t));$$('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.t==t));$('#topTit').textContent=$('#nav button.on').textContent.trim();document.body.classList.remove('menu');if(window.aba!==t)scrollTo(0,0);window.aba=t;({inicio:rInicio,estoque:rEst,venda:rVenda,cat:rCat,prod:rProd,rel:rRel,hist:rHis,fiado:rFiado,cfg:rCfg}[t])()}
+function show(t){$$('section').forEach(s=>s.classList.toggle('on',s.id==t));$$('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.t==t));$('#topTit').textContent=($('#nav button.on')||{textContent:window.pgTit||''}).textContent.trim();document.body.classList.remove('menu');if(window.aba!==t)scrollTo(0,0);window.aba=t;({inicio:rInicio,estoque:rEst,venda:rVenda,cat:rCat,prod:rProd,rel:rRel,hist:rHis,fiado:rFiado,pgdia:rPgDia,cfg:rCfg}[t])()}
 $$('#nav button').forEach(b=>b.onclick=()=>show(b.dataset.t));
 
 /* estoque */
-function rInicio(){rHero();rEstCard();$('#guia').hidden=db.prods.length>0}
+function rFiResumo(){const hoje=dkey(Date.now()),mes=hoje.slice(0,7),oc=!!db.cfg.oculto,vc=n=>oc?'R$ •••••':FP.brl(n);
+ const dev=FP.clientes().map(c=>FP.saldo(c.id)).filter(s=>s>0),tot=dev.reduce((a,s)=>a+s,0);
+ const P=((db.fiado&&db.fiado.movs)||[]).filter(m=>m.tipo=='pagamento'),rh=P.filter(m=>m.data==hoje).reduce((a,m)=>a+m.valor,0),rm=P.filter(m=>String(m.data||'').slice(0,7)==mes).reduce((a,m)=>a+m.valor,0);
+ $('#fiBox').innerHTML=`<div class="hero"><button class="eye" id="eye2" type="button" aria-label="${oc?'Mostrar':'Ocultar'} valores">${EYE}${oc?'<path d="M3 3l18 18"/>':''}</svg></button><div class="h-l">TOTAL DOS FIADOS</div><div class="h-v">${vc(tot)}</div><div class="h-s">${dev.length} ${dev.length==1?'cliente devendo':'clientes devendo'}</div><div class="h-c"><div><span>Recebido hoje</span><b>${vc(rh)}</b></div><div><span>Recebido no mês</span><b>${vc(rm)}</b></div></div></div>`;
+ $('#eye2').onclick=e=>{e.stopPropagation();db.cfg.oculto=!db.cfg.oculto;save();rHero();rFiResumo();rPgResumo();rEstCard()}}
+$('#fiBox').onclick=()=>show('fiado');
+let pgSel='din';const PGN={din:'Dinheiro',pix:'Pix',cre:'Crédito',deb:'Débito'};
+function rPgDia(){const mes=dkey(Date.now()).slice(0,7),oc=!!db.cfg.oculto,v=n=>oc?'R$ •••••':R(n),L=lcVendData(mes,pgSel),fat=L.reduce((a,x)=>a+x.fat,0),luc=L.reduce((a,x)=>a+x.luc,0),nv=L.filter(x=>!x.so).length,D={};
+ L.forEach(x=>{const k=x.d.slice(0,10);(D[k]=D[k]||{f:0,l:0,n:0});D[k].f+=x.fat;D[k].l+=x.luc;if(!x.so)D[k].n++});
+ const sem=['dom','seg','ter','qua','qui','sex','sáb'],ks=Object.keys(D).sort().reverse();
+ $('#pgdiaBox').innerHTML=`<div class="hero"><button class="eye" id="eye4" type="button" aria-label="${oc?'Mostrar':'Ocultar'} valores">${EYE}${oc?'<path d="M3 3l18 18"/>':''}</svg></button><div class="h-l">${PGN[pgSel].toUpperCase()} · MÊS</div><div class="h-v">${v(fat)}</div><div class="h-s">${nv} ${nv==1?'venda':'vendas'}</div><div class="h-c"><div><span>Vendido</span><b>${v(fat)}</b></div><div><span>Lucro</span><b>${v(luc)}</b></div></div></div><div class="card pgd"><h2>Dias do mês</h2>${ks.length?ks.map(k=>{const [y,m,d]=k.split('-'),w=sem[new Date(+y,+m-1,+d).getDay()];return `<div class="pgd-r"><div><b>${d}/${m}</b><small>${w} · ${D[k].n} ${D[k].n==1?'venda':'vendas'}</small></div><div><b>${v(D[k].f)}</b><small class="g">lucro ${v(D[k].l)}</small></div></div>`}).join(''):'<p class="dica">Nenhuma venda neste mês nesta forma de pagamento.</p>'}</div>`;
+ $('#eye4').onclick=()=>{db.cfg.oculto=!db.cfg.oculto;save();rPgDia()}}
+function abrePg(id){pgSel=id;window.pgTit=PGN[id]+' · dias do mês';show('pgdia')}
+function rPgResumo(){const mes=dkey(Date.now()).slice(0,7),oc=!!db.cfg.oculto,v=n=>oc?'R$ •••••':R(n),L=lcVendData(mes,'all'),fat=L.reduce((a,x)=>a+x.fat,0),luc=L.reduce((a,x)=>a+x.luc,0),nv=L.filter(x=>!x.so).length,fi=L.some(x=>x.p=='fia');
+ const T=[['din','Dinheiro'],['pix','Pix'],['cre','Crédito'],['deb','Débito']].map(([id,n])=>{const G=L.filter(x=>id=='din'?(x.p=='din'||!['pix','cre','deb','fia'].includes(x.p)):x.p==id);return `<div class="pgq" data-pg="${id}" role="button" tabindex="0" style="cursor:pointer"><span>${n}</span><b>${v(G.reduce((a,x)=>a+x.fat,0))}</b><small>lucro ${v(G.reduce((a,x)=>a+x.luc,0))}</small></div>`}).join('');
+ $('#pgBox').innerHTML=`<div class="hero"><button class="eye" id="eye3" type="button" aria-label="${oc?'Mostrar':'Ocultar'} valores">${EYE}${oc?'<path d="M3 3l18 18"/>':''}</svg></button><div class="h-l">VENDIDO NO MÊS</div><div class="h-v">${v(fat)}</div><div class="h-s">Lucro do mês ${v(luc)} · ${nv} ${nv==1?'venda':'vendas'}</div><div class="h-c pg-g">${T}</div>${fi?'<div class="h-s" style="font-size:12px;margin-top:10px">O total do mês inclui o Fiado (lucro só ao receber)</div>':''}</div>`;
+ $$('#pgBox .pgq').forEach(q=>q.onclick=e=>{e.stopPropagation();abrePg(q.dataset.pg)});$('#eye3').onclick=e=>{e.stopPropagation();db.cfg.oculto=!db.cfg.oculto;save();rHero();rFiResumo();rPgResumo();rEstCard()}}
+$('#pgBox').onclick=()=>show('hist');
+(function(){const c=$('#car'),D=[...document.querySelectorAll('#dots i')];
+ const mark=()=>{const i=Math.round(c.scrollLeft/(c.clientWidth+12));D.forEach((d,k)=>d.classList.toggle('on',k==i))};
+ c.addEventListener('scroll',mark,{passive:true});D.forEach(d=>d.onclick=()=>c.scrollTo({left:(+d.dataset.i)*(c.clientWidth+12),behavior:'smooth'}))})();
+function rInicio(){rHero();rFiResumo();rPgResumo();rEstCard();$('#guia').hidden=db.prods.length>0}
 let vistaEst='grade';try{vistaEst=localStorage.getItem('estq_vis')=='lista'?'lista':'grade'}catch(e){}
 function rEst(){
  const q=$('#busca').value.toLowerCase(),low=db.prods.filter(p=>p.qtd<p.ideal),hoje=dkey(Date.now());
@@ -500,15 +528,18 @@ $('#fp').onsubmit=e=>{e.preventDefault();const f=e.target,id=f.pid.value||uid();
  const o={id,ref:f.ref.value.trim(),marca:f.marca.value.trim(),desc:f.desc.value.trim(),qtd:+f.qtd.value,compra:mv(f.compra),venda:mv(f.venda),ideal:+f.ideal.value,foto};
  if(db.prods.some(p=>p.id!=id&&p.ref.toLowerCase()==o.ref.toLowerCase()&&p.marca.toLowerCase()==o.marca.toLowerCase())&&!confirm('Já existe um produto com essa referência e marca. Salvar mesmo assim?'))return;
  const i=db.prods.findIndex(p=>p.id==id);if(i<0){db.prods.push(o);if(o.qtd>0)db.entradas.push({ts:Date.now(),pid:id,ref:o.ref,marca:o.marca,qtd:o.qtd,custo:o.compra,tipo:'Cadastro do produto'})}else{const d=o.qtd-db.prods[i].qtd;if(d){db.entradas.push({ts:Date.now(),pid:id,ref:o.ref,marca:o.marca,qtd:d,custo:o.compra,tipo:'Ajuste manual de quantidade'})}db.prods[i]=o}save();limpa();rProd()};
-function rProd(){rEnt();rUso();$('#tbProd').innerHTML=db.prods.map(p=>`<div class="pk"><div class="pk-img" onclick="zoom('${p.id}')">${img(p)}</div><div class="pk-s"><b class="pk-ref">${esc(p.ref)}</b><span class="pk-m">${esc(p.marca)}${p.desc?' · '+esc(p.desc):''}</span><b class="pk-pr">${R(p.venda)}</b></div><div class="pk-b"><div class="pk-l"><span>Compra</span><b>${R(p.compra)}</b></div><div class="pk-l"><span>Em estoque</span><b>${p.qtd}</b></div><div class="ac"><button class="b s sm" onclick="edit('${p.id}')">Editar</button><button class="b d sm" onclick="del('${p.id}')">Excluir</button></div></div></div>`).join('')||'<div class="vazio" style="grid-column:1/-1">Nenhum produto cadastrado ainda.</div>'}
+const qProd=(id,p)=>{const q=(($(id)||{}).value||'').trim().toLowerCase();return !q||[p.ref,p.marca,p.desc].join(' ').toLowerCase().includes(q)};
+function rProd(){rUso();$('#tbProd').innerHTML=db.prods.filter(p=>qProd('#buscaProd',p)).map(p=>`<div class="pk"><div class="pk-img" onclick="zoom('${p.id}')">${img(p)}</div><div class="pk-s"><b class="pk-ref">${esc(p.ref)}</b><span class="pk-m">${esc(p.marca)}${p.desc?' · '+esc(p.desc):''}</span><b class="pk-pr">${R(p.venda)}</b></div><div class="pk-b"><div class="pk-l"><span>Compra</span><b>${R(p.compra)}</b></div><div class="pk-l"><span>Em estoque</span><b>${p.qtd}</b></div><div class="ac"><button class="b w sm rp" onclick="repor('${p.id}')">+ Repor estoque</button><button class="b s sm" onclick="edit('${p.id}')">Editar</button><button class="b d sm" onclick="del('${p.id}')">Excluir</button></div></div></div>`).join('')||'<div class="vazio" style="grid-column:1/-1">'+(db.prods.length?'Nenhum produto encontrado.':'Nenhum produto cadastrado ainda.')+'</div>'}
 function rUso(){const e=$('#uso');try{const u=Math.round((localStorage.getItem('estq1')||'').length/50000);e.textContent='Espaço do aparelho usado por dados e fotos: '+Math.min(100,u)+'%'+(u>=80?' - quase cheio. Baixe o backup em PDF e evite fotos de produtos parados.':'');e.style.color=u>=80?'#b45f00':''}catch(x){e.textContent=''}}
-function rEnt(){const v=$('#eP').value;
- $('#eP').innerHTML=db.prods.map(p=>`<option value="${p.id}">${esc(p.ref)} — ${esc(p.marca)} (${p.qtd} em estoque)</option>`).join('');if(v)$('#eP').value=v;
- $('#eH').innerHTML=db.entradas.filter(e=>!e.tipo).slice(-5).reverse().map(e=>`<div class="cl"><span>${dt(e.ts)} · ${esc(e.ref)}</span><b>+${e.qtd}</b></div>`).join('')}
-$('#eBtn').onclick=()=>{const p=db.prods.find(x=>x.id==$('#eP').value),q=+$('#eQ').value;
- if(!p||!(q>0))return alert('Escolha o produto e informe a quantidade recebida.');
- p.qtd+=q;if($('#eC').value!=='')p.compra=mv($('#eC'));
- db.entradas.push({ts:Date.now(),pid:p.id,ref:p.ref,marca:p.marca,qtd:q,custo:p.compra});save();$('#eQ').value=$('#eC').value='';rProd()};
+let repId=null;
+function repor(id){const p=db.prods.find(x=>x.id==id);if(!p)return;repId=id;$('#repInfo').innerHTML='<b>'+esc(p.ref)+'</b> · '+esc(p.marca)+'<br>Em estoque agora: <b>'+p.qtd+'</b> · Compra atual: <b>'+R(p.compra)+'</b>';$('#repQ').value=$('#repC').value='';$('#rep').classList.add('on');setTimeout(()=>$('#repQ').focus(),60)}
+$('#repX').onclick=()=>{$('#rep').classList.remove('on');repId=null};
+$('#rep').onclick=e=>{if(e.target.id=='rep')$('#repX').click()};
+$('#repOk').onclick=()=>{const p=db.prods.find(x=>x.id==repId),q=+$('#repQ').value;
+ if(!p||!(q>0)||q!=Math.floor(q))return alert('Informe a quantidade recebida (número inteiro maior que zero).');
+ p.qtd+=q;if($('#repC').value!=='')p.compra=mv($('#repC'));
+ db.entradas.push({ts:Date.now(),pid:p.id,ref:p.ref,marca:p.marca,qtd:q,custo:p.compra});save();$('#rep').classList.remove('on');repId=null;rProd()};
+$('#repQ').onkeydown=e=>{if(e.key=='Enter'){e.preventDefault();$('#repOk').click()}};
 function edit(id){show('prod');const p=db.prods.find(x=>x.id==id),f=$('#fp');f.pid.value=id;['ref','marca','desc','qtd','compra','venda','ideal'].forEach(k=>f[k].value=(k=='compra'||k=='venda')?fm(p[k]):p[k]);foto=p.foto||'';$('#pv').innerHTML=foto?`<img class="pv" src="${foto}" alt="">`:'';$('#fTit').textContent='Editar produto';scrollTo({top:0,behavior:'smooth'})}
 function del(id){const p=db.prods.find(x=>x.id==id);if(p&&confirm('Excluir o produto "'+p.ref+' ('+p.marca+')"? O histórico de vendas é mantido.')){db.prods=db.prods.filter(x=>x.id!=id);if($('#fp').pid.value==id)limpa();cart=cart.filter(c=>c.pid!=id);save();show($('section.on').id)}}
 
@@ -543,6 +574,8 @@ $('#fin').onclick=()=>{
 
 /* recibo */
 const dt=ts=>new Date(ts).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'});
+const DSEM=['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'],MESX=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const dLong=ts=>{const x=new Date(ts);return DSEM[x.getDay()]+' '+x.getDate()+' de '+MESX[x.getMonth()]+' de '+x.getFullYear()},dLongK=k=>dLong(new Date(k+'T12:00:00')),dtLong=ts=>dLong(ts)+', '+hora(ts);
 const W=32,LN='─'.repeat(W),money=n=>R(n).replace(/\u00a0/g,' ');
 const ctr=t=>' '.repeat(Math.max(0,(W-t.length)>>1))+t;
 const lr=(a,b)=>{a=a.slice(0,Math.max(1,W-b.length-1));return a+' '.repeat(Math.max(1,W-a.length-b.length))+b};
@@ -554,9 +587,9 @@ const reciboTxt=s=>[ctr((s.loja||loja()).toUpperCase().slice(0,W)),...((s.slg!==
  ctr('Obrigado pela preferência!'),ctr('Volte sempre!')].join('\n');
 function reciboHtml(s){const sg=s.slg!==undefined?s.slg:db.cfg.slogan,hr='<div class="cp-hr"></div>',row=(a,b,c='')=>`<div class="cp-r${c}"><span>${a}</span><span>${b}</span></div>`;
  return `<div class="cp-t">${esc(s.loja||loja())}</div>${sg?`<div class="cp-s">${esc(sg)}</div>`:''}<div class="cp-k">COMPROVANTE DE VENDA</div><div class="cp-n">(sem valor fiscal)</div>${s.canc?'<div class="cp-x">VENDA CANCELADA</div>':''}${hr}`
- +row('Compra nº '+s.id,dt(s.ts))+(s.cliente?row('Cliente',esc(s.cliente)):'')+hr
+ +row('Compra nº '+s.id,'')+row('Data',dt(s.ts))+(s.cliente?row('Cliente',esc(s.cliente)):'')+hr
  +s.items.map(i=>`<div class="cp-i">${esc(i.ref)} (${esc(i.marca)})</div>`+row(i.qtd+' x '+money(i.preco),money(i.qtd*i.preco))).join('')+hr
- +(s.desc?row('Subtotal',money(s.sub))+row('Desconto','- '+money(s.desc)):'')+row('TOTAL',money(s.total),' cp-tot')+hr
+ +(s.desc?row('Subtotal',money(s.sub))+row('Desconto','- '+money(s.desc),' cp-neg'):'')+row('TOTAL',money(s.total),' cp-tot')+hr
  +row('Pagamento',PAY[s.pay])+(s.pay=='cre'?row('Parcelas',s.parc+'x de '+money(s.total/s.parc)):'')+hr
  +'<div class="cp-f">Obrigado pela preferência!<br>Volte sempre!</div>'}
 let recS=null;
@@ -564,24 +597,24 @@ function openRec(s){recS=s;$('#recBox').innerHTML=reciboHtml(s);const t=$('#recT
 $('#recWa').onclick=()=>wa($('#recTel').value,'```\n'+reciboTxt(recS)+'\n```');
 $('#recPr').onclick=()=>print();
 function reciboCanvas(s){
- const SC=2,Wd=320,P=18,iw=Wd-2*P,MO='"Courier New",Courier,"Liberation Mono",monospace',SE='Georgia,"Times New Roman",serif',
+ const SC=2,Wd=360,P=18,iw=Wd-2*P,MO='"Courier New",Courier,"Liberation Mono",monospace',SE='Georgia,"Times New Roman",serif',
   sg=s.slg!==undefined?s.slg:db.cfg.slogan,ops=[],mc=document.createElement('canvas').getContext('2d');
  const wrap=(t,f,mw)=>{mc.font=f;const o=[];let l='';String(t).split(' ').forEach(w=>{const n=l?l+' '+w:w;if(mc.measureText(n).width<=mw||!l)l=n;else{o.push(l);l=w}});if(l)o.push(l);return o};
  const txt=(t,f,h,col,ls)=>wrap(t,f,iw).forEach(l=>ops.push({h,d:(x,y)=>{x.font=f;x.fillStyle=col||'#111';x.textAlign='center';x.textBaseline='middle';x.letterSpacing=ls||'0px';x.fillText(l,Wd/2,y+h/2);x.letterSpacing='0px'}}));
- const row=(a,b,f,h)=>{f=f||'bold 13px '+MO;h=h||20;ops.push({h,d:(x,y)=>{x.font=f;x.fillStyle='#111';x.textBaseline='middle';x.textAlign='right';x.fillText(b,Wd-P,y+h/2);x.textAlign='left';const mw=iw-mc.measureText(b).width-8;let t=a;mc.font=f;while(t.length>1&&mc.measureText(t).width>mw)t=t.slice(0,-1);x.fillText(t,P,y+h/2)}})};
+ const row=(a,b,f,h,col)=>{f=f||'bold 16px '+MO;h=h||24;ops.push({h,d:(x,y)=>{x.font=f;x.fillStyle=col||'#111';x.textBaseline='middle';x.textAlign='right';x.fillText(b,Wd-P,y+h/2);x.textAlign='left';const mw=iw-mc.measureText(b).width-8;let t=a;mc.font=f;while(t.length>1&&mc.measureText(t).width>mw)t=t.slice(0,-1);x.fillText(t,P,y+h/2)}})};
  const hr=()=>ops.push({h:21,d:(x,y)=>{x.fillStyle='#333';x.fillRect(P,y+9.5,iw,2)}});
  const gap=h=>ops.push({h,d:()=>{}});
  gap(18);
- txt((s.loja||loja()).toUpperCase(),'bold 21px '+SE,26,'#111','0.5px');
- if(sg)txt(sg,'italic bold 13px '+SE,19);
- gap(10);txt('COMPROVANTE DE VENDA','bold 13px '+MO,19,'#111','2px');txt('(sem valor fiscal)','bold 11px '+MO,16,'#555');
- if(s.canc){gap(8);ops.push({h:26,d:(x,y)=>{x.strokeStyle='#b3261e';x.lineWidth=2;x.strokeRect(P+30,y+1,iw-60,24);x.font='bold 13px '+MO;x.fillStyle='#b3261e';x.textAlign='center';x.textBaseline='middle';x.fillText('VENDA CANCELADA',Wd/2,y+13)}})}
+ txt((s.loja||loja()).toUpperCase(),'bold 26px '+SE,32,'#111','0.5px');
+ if(sg)txt(sg,'italic bold 16px '+SE,23);
+ gap(10);txt('COMPROVANTE DE VENDA','bold 16px '+MO,23,'#111','2px');txt('(sem valor fiscal)','bold 13px '+MO,20,'#555');
+ if(s.canc){gap(8);ops.push({h:30,d:(x,y)=>{x.strokeStyle='#b3261e';x.lineWidth=2;x.strokeRect(P+30,y+1,iw-60,28);x.font='bold 16px '+MO;x.fillStyle='#b3261e';x.textAlign='center';x.textBaseline='middle';x.fillText('VENDA CANCELADA',Wd/2,y+15)}})}
  hr();row('Compra nº '+s.id,dt(s.ts));if(s.cliente)row('Cliente',s.cliente);hr();
- s.items.forEach(i=>{wrap(i.ref+' ('+i.marca+')','bold 13px '+MO,iw).forEach(l=>ops.push({h:19,d:(x,y)=>{x.font='bold 13px '+MO;x.fillStyle='#111';x.textAlign='left';x.textBaseline='middle';x.fillText(l,P,y+9.5)}}));row(i.qtd+' x '+money(i.preco),money(i.qtd*i.preco))});
- hr();if(s.desc){row('Subtotal',money(s.sub));row('Desconto','- '+money(s.desc))}
- row('TOTAL',money(s.total),'bold 17px '+MO,26);hr();
+ s.items.forEach(i=>{wrap(i.ref+' ('+i.marca+')','bold 16px '+MO,iw).forEach(l=>ops.push({h:23,d:(x,y)=>{x.font='bold 16px '+MO;x.fillStyle='#111';x.textAlign='left';x.textBaseline='middle';x.fillText(l,P,y+11.5)}}));row(i.qtd+' x '+money(i.preco),money(i.qtd*i.preco))});
+ hr();if(s.desc){row('Subtotal',money(s.sub));row('Desconto','- '+money(s.desc),null,null,'#d00000')}
+ row('TOTAL',money(s.total),'bold 21px '+MO,32);hr();
  row('Pagamento',PAY[s.pay]);if(s.pay=='cre')row('Parcelas',s.parc+'x de '+money(s.total/s.parc));hr();
- txt('Obrigado pela preferência!','italic bold 13px '+SE,19);txt('Volte sempre!','italic bold 13px '+SE,19);gap(16);
+ txt('Obrigado pela preferência!','italic bold 16px '+SE,23);txt('Volte sempre!','italic bold 16px '+SE,23);gap(16);
  const H=ops.reduce((a,o)=>a+o.h,0),M=14,c=document.createElement('canvas');c.width=(Wd+2*M)*SC;c.height=(H+2*M)*SC;
  const x=c.getContext('2d');x.scale(SC,SC);x.fillStyle='#fff';x.fillRect(0,0,Wd+2*M,H+2*M);x.translate(M,M);
  let y=0;ops.forEach(o=>{o.d(x,y);y+=o.h});
@@ -601,7 +634,9 @@ function rRel(){
  const d=$('#dia').value,v=db.sales.filter(s=>dkey(s.ts)==d),r=diaTxt(d,v);
  $('#rs').innerHTML=`<div><b>${v.filter(x=>!x.canc).length}</b><span>vendas</span></div><div><b>${R(r.tot)}</b><span>total vendido</span></div><div><b>${R(r.luc)}</b><span>lucro estimado</span></div>`;
  $('#envDonos').innerHTML=db.cfg.donos.map((o,i)=>`<button class="b w" onclick="envDono(${i})">Enviar para ${esc(o.nome)}</button>`).join('')||'<span class="vazio">Cadastre os proprietários na aba Configurações.</span>';
- $('#tbVen').innerHTML=v.map(s=>`<tr class="${s.canc?'cx':''}"><td>${hora(s.ts)}</td><td>${esc(s.cliente)||'—'}</td><td class="v-it">${s.items.map(i=>i.qtd+'x '+esc(i.ref)).join(', ')}</td><td class="v-pg">${payTxt(s)}</td><td class="v-tt">${R(s.total)}${s.desc?'<small>desconto '+R(s.desc)+'</small>':''}</td><td class="v-ac"><div class="ac"><button class="b s sm" onclick="openRec(db.sales.find(x=>x.id==${s.id}))">Comprovante</button>${s.canc?'<span class="bd bd-lo">Cancelada</span>':`<button class="b d sm" onclick="cancVenda(${s.id})">Cancelar venda</button>`}</div></td></tr>`).join('')||'<tr><td colspan="6" class="vazio">Nenhuma venda nesta data.</td></tr>'}
+ $('#relDia').textContent=d?dLongK(d):'';
+ const qv=($('#buscaVen').value||'').trim().toLowerCase();
+ $('#tbVen').innerHTML=v.filter(s=>!qv||[s.cliente,s.items.map(i=>i.ref+' '+i.marca).join(' ')].join(' ').toLowerCase().includes(qv)).map(s=>`<tr class="${s.canc?'cx':''}"><td>${hora(s.ts)}</td><td>${esc(s.cliente)||'—'}</td><td class="v-it">${s.items.map(i=>i.qtd+'x '+esc(i.ref)).join(', ')}</td><td class="v-pg">${payTxt(s)}</td><td class="v-tt">${R(s.total)}${s.desc?'<small>desconto '+R(s.desc)+'</small>':''}</td><td class="v-ac"><div class="ac"><button class="b s sm" onclick="openRec(db.sales.find(x=>x.id==${s.id}))">Comprovante</button>${s.canc?'<span class="bd bd-lo">Cancelada</span>':`<button class="b d sm" onclick="cancVenda(${s.id})">Cancelar venda</button>`}</div></td></tr>`).join('')||'<tr><td colspan="6" class="vazio">Nenhuma venda nesta data.</td></tr>'}
 function cancVenda(id){const v=db.sales.find(x=>x.id==id);if(!v||v.canc)return;
  if(!confirm('Cancelar a venda nº '+id+' ('+R(v.total)+')? Os produtos voltam para o estoque e ela sai dos totais.'+(v.fid?' O fiado lançado para o cliente também será cancelado.':'')))return;
  v.items.forEach(i=>{const p=db.prods.find(x=>x.id==i.pid);if(p)p.qtd+=i.qtd});if(v.fid)FP.removeCompra(v.fid);v.canc=Date.now();save();rRel()}
@@ -615,7 +650,7 @@ function catTxt(){const L=catSel(),est=$('#kEst').checked,nome=$('#kNome').value
   ...L.flatMap(p=>[`*${p.ref}* - ${p.marca}${p.desc?' ('+p.desc+')':''}`,money(p.venda)+(est?' · '+(p.qtd>0?p.qtd+(p.qtd==1?' disponível':' disponíveis'):'indisponível'):''),'']),'Chame a gente para fazer seu pedido!'].join('\n')}
 const catPrev=()=>{$('#kPrev').textContent=catSel().length?catTxt():'Marque os produtos que quer mostrar.'};
 function rCat(){if(!kSel)kSel=new Set(db.prods.filter(p=>p.qtd>0).map(p=>p.id));
- $('#kLista').innerHTML=db.prods.map(p=>{const bc=p.qtd<1?'bd-no':p.qtd<p.ideal?'bd-lo':'bd-ok';return `<label class="kc${kSel.has(p.id)?' on':''}"><input type="checkbox" value="${p.id}" ${kSel.has(p.id)?'checked':''}><span class="pk-img">${img(p)}<button type="button" class="zb" aria-label="Ampliar foto" onclick="event.preventDefault();zoom('${p.id}',1)">${LUPA}</button></span><span class="pk-s"><b class="pk-ref">${esc(p.ref)}</b><span class="pk-m">${esc(p.marca)}${p.desc?' · '+esc(p.desc):''}</span><b class="pk-pr">${R(p.venda)}</b></span><span class="pk-b"><span class="bd ${bc}">${p.qtd>0?p.qtd+' em estoque':'Sem estoque'}</span></span></label>`}).join('')||'<div class="card vazio" style="grid-column:1/-1">Cadastre produtos para montar o catálogo.</div>';
+ $('#kLista').innerHTML=db.prods.filter(p=>qProd('#buscaCat',p)).map(p=>{const bc=p.qtd<1?'bd-no':p.qtd<p.ideal?'bd-lo':'bd-ok';return `<label class="kc${kSel.has(p.id)?' on':''}"><input type="checkbox" value="${p.id}" ${kSel.has(p.id)?'checked':''}><span class="pk-img">${img(p)}<button type="button" class="zb" aria-label="Ampliar foto" onclick="event.preventDefault();zoom('${p.id}',1)">${LUPA}</button></span><span class="pk-s"><b class="pk-ref">${esc(p.ref)}</b><span class="pk-m">${esc(p.marca)}${p.desc?' · '+esc(p.desc):''}</span><b class="pk-pr">${R(p.venda)}</b></span><span class="pk-b"><span class="bd ${bc}">${p.qtd>0?p.qtd+' em estoque':'Sem estoque'}</span></span></label>`}).join('')||'<div class="card vazio" style="grid-column:1/-1">Cadastre produtos para montar o catálogo.</div>';
  $$('#kLista input').forEach(c=>c.onchange=()=>{c.checked?kSel.add(c.value):kSel.delete(c.value);c.closest('.kc').classList.toggle('on',c.checked);catPrev()});catPrev()}
 ['kNome','kMsg'].forEach(k=>$('#'+k).oninput=catPrev);$('#kEst').onchange=catPrev;
 $('#kTodos').onclick=()=>{kSel=new Set(db.prods.map(p=>p.id));rCat()};$('#kNenhum').onclick=()=>{kSel=new Set();rCat()};
@@ -649,7 +684,7 @@ const EYE='<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor"
 function rHero(){const hoje=dkey(Date.now()),ont=dkey(Date.now()-864e5),mes=hoje.slice(0,7),A=db.sales.filter(s=>!s.canc),oc=!!db.cfg.oculto;
  const sm=f=>A.filter(f).reduce((a,s)=>a+s.total,0),v=n=>oc?'R$ •••••':R(n),h=A.filter(s=>dkey(s.ts)==hoje).length;
  $('#hero').innerHTML=`<div class="hero"><button class="eye" id="eye" type="button" aria-label="${oc?'Mostrar':'Ocultar'} valores">${EYE}${oc?'<path d="M3 3l18 18"/>':''}</svg></button><div class="h-l">HOJE</div><div class="h-v">${v(sm(s=>dkey(s.ts)==hoje))}</div><div class="h-s">em ${h} ${h==1?'venda concluída':'vendas concluídas'}</div><div class="h-c"><div><span>Ontem</span><b>${v(sm(s=>dkey(s.ts)==ont))}</b></div><div><span>Este mês</span><b>${v(sm(s=>dkey(s.ts).slice(0,7)==mes))}</b></div></div><button class="b h-nv" id="heroNv" type="button"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.6 12.4a1 1 0 0 0 1 .8h8.8a1 1 0 0 0 1-.8L20 7H6"/></svg>Nova venda</button></div>`;
- $('#heroNv').onclick=()=>show('venda');$('#eye').onclick=()=>{db.cfg.oculto=!db.cfg.oculto;save();rHero();rEstCard()}}
+ $('#heroNv').onclick=()=>show('venda');$('#eye').onclick=()=>{db.cfg.oculto=!db.cfg.oculto;save();rHero();rFiResumo();rPgResumo();rEstCard()}}
 function rEstCard(){const P=db.prods,n=P.length,pc=P.reduce((a,p)=>a+p.qtd,0),custo=P.reduce((a,p)=>a+p.qtd*p.compra,0),oc=!!db.cfg.oculto;
  const S=[{n:'Disponíveis',q:P.filter(p=>p.qtd>0&&p.qtd>=p.ideal).length,c:'#12b886'},{n:'Acabando',q:P.filter(p=>p.qtd>0&&p.qtd<p.ideal).length,c:'#ff9f0a'},{n:'Acabou',q:P.filter(p=>p.qtd<=0).length,c:'#ff5a5f'}];
  const C=2*Math.PI*54;let off=0;const arcs=S.filter(x=>x.q).map(x=>{const len=x.q/n*C,g=S.filter(y=>y.q).length>1?3:0,a=`<circle cx="70" cy="70" r="54" fill="none" stroke="${x.c}" stroke-width="22" stroke-dasharray="${Math.max(0,len-g)} ${C}" stroke-dashoffset="${-off}" transform="rotate(-90 70 70)"/>`;off+=len;return a}).join('');
@@ -679,9 +714,9 @@ function movs(){const L=[];
   if(s.canc)s.items.forEach((i,k)=>L.push({ts:s.canc,pid:i.pid,ref:i.ref,marca:i.marca,q:i.qtd,t:'Cancelamento da venda nº '+s.id,c:'cancel',v:nv[k],sid:s.id}))});
  L.sort((a,b)=>b.ts-a.ts);const cur={};db.prods.forEach(p=>cur[p.id]=p.qtd);
  L.forEach(m=>{if(m.pid in cur){m.dep=cur[m.pid];cur[m.pid]-=m.q;m.antes=cur[m.pid]}});return L}
-function hisFiltro(){const per=$('#hPer').value,t=$('#hTipo').value,pr=$('#hProd').value,hoje=dkey(Date.now());let de='',ate='';
+function hisFiltro(){const qh=($('#hBusca').value||'').trim().toLowerCase(),hTxt=m=>{const p=db.prods.find(x=>x.id==m.pid);return p?[p.ref,p.marca,p.desc].join(' ').toLowerCase():''};const per=$('#hPer').value,t=$('#hTipo').value,pr=$('#hProd').value,hoje=dkey(Date.now());let de='',ate='';
  if(per=='hoje')de=ate=hoje;else if(per=='7')de=dkey(Date.now()-6*864e5);else if(per=='mes')de=hoje.slice(0,8)+'01';else if(per=='datas'){de=$('#hDe').value;ate=$('#hAte').value}
- return movs().filter(m=>{const d=dkey(m.ts);return(!de||d>=de)&&(!ate||d<=ate)&&(!pr||m.pid==pr)&&(!t||(t=='e'?m.q>0:t=='s'?m.q<0:m.c==t))})}
+ return movs().filter(m=>{const d=dkey(m.ts);return(!de||d>=de)&&(!ate||d<=ate)&&(!pr||m.pid==pr)&&(!qh||hTxt(m).includes(qh))&&(!t||(t=='e'?m.q>0:t=='s'?m.q<0:m.c==t))})}
 const hisRes=L=>({en:L.filter(m=>m.q>0).reduce((a,m)=>a+m.q,0),sa:-L.filter(m=>m.q<0).reduce((a,m)=>a+m.q,0),ga:L.filter(m=>m.c=='compra').reduce((a,m)=>a+m.v,0),ve:L.filter(m=>m.c=='venda').reduce((a,m)=>a+m.v,0)-L.filter(m=>m.c=='cancel').reduce((a,m)=>a+m.v,0)});
 const qtHist=m=>(m.q>0?'Entrou: ':m.c=='venda'?'Vendido: ':'Saiu: ')+Math.abs(m.q);
 const temVal=m=>['compra','venda','cancel'].includes(m.c)&&m.v>0;
@@ -712,10 +747,11 @@ function rHisEst(){const v=$('#hProd').value;
  $('#hs').innerHTML=`<div><b>+${r.en}</b><span>peças que entraram</span></div><div><b>−${r.sa}</b><span>peças que saíram</span></div><div><b>${R(r.ga)}</b><span>gasto em compras de mercadoria</span></div><div><b>${R(r.ve)}</b><span>valor vendido (com desconto, sem cancelamentos)</span></div>`;
  const rs=$('#hVer').value=='resumo';$('#hResumo').hidden=!rs;$('#hLista').hidden=rs;
  if(rs)$('#hResumo').innerHTML=hisProd(L).map(cardProd).join('')||'<div class="card vazio">Nenhuma movimentação encontrada.</div>';
- $('#tbHis').innerHTML=L.map(m=>{const pr=db.prods.find(x=>x.id==m.pid);return `<tr><td><div class="h-pr">${pr?`<span class="h-th">${img(pr)}</span>`:''}<div>${m.pid?`<a href="#" onclick="verHis('${m.pid}');return false" style="color:inherit;font-weight:600">${esc(m.ref)}</a>`:esc(m.ref)}<small>${esc(m.marca||'')}</small></div></div></td><td>${esc(m.t)}<small>${dt(m.ts)}</small><small><b style="display:inline">${qtHist(m)}</b>${m.dep!==undefined?' · Em estoque: <b style="display:inline">'+m.dep+'</b>':''}</small>${m.c=='venda'?'<div class="hx"><button type="button" class="b d" onclick="exclVenda('+m.sid+')">Excluir venda</button></div>':m.ek?'<div class="hx"><button type="button" class="b d" onclick="exclEnt(\''+m.ek+'\')">Excluir</button></div>':''}</td><td class="h-q"><span class="bd ${m.q>0?'bd-ok':'bd-lo'}">${m.q>0?'+':'−'}${Math.abs(m.q)}</span>${temVal(m)?'<small>'+R(m.v)+'</small>':''}</td></tr>`}).join('')||'<tr><td colspan="3" class="vazio">Nenhuma movimentação encontrada.</td></tr>'}
+ $('#tbHis').innerHTML=L.map(m=>{const pr=db.prods.find(x=>x.id==m.pid);return `<tr><td><div class="h-pr">${pr?`<span class="h-th">${img(pr)}</span>`:''}<div>${m.pid?`<a href="#" onclick="verHis('${m.pid}');return false" style="color:inherit;font-weight:600">${esc(m.ref)}</a>`:esc(m.ref)}<small>${esc(m.marca||'')}</small></div></div></td><td>${esc(m.t)}<small>${dtLong(m.ts)}</small><small><b style="display:inline">${qtHist(m)}</b>${m.dep!==undefined?' · Em estoque: <b style="display:inline">'+m.dep+'</b>':''}</small>${m.c=='venda'?'<div class="hx"><button type="button" class="b d" onclick="exclVenda('+m.sid+')">Excluir venda</button></div>':m.ek?'<div class="hx"><button type="button" class="b d" onclick="exclEnt(\''+m.ek+'\')">Excluir</button></div>':''}</td><td class="h-q"><span class="bd ${m.q>0?'bd-ok':'bd-lo'}">${m.q>0?'+':'−'}${Math.abs(m.q)}</span>${temVal(m)?'<small>'+R(m.v)+'</small>':''}</td></tr>`}).join('')||'<tr><td colspan="3" class="vazio">Nenhuma movimentação encontrada.</td></tr>'}
 function verHis(id){hModo='est';show('hist');$('#hVer').value='lista';$('#hPer').value='tudo';$('#hTipo').value='';$('#hProd').value=id;rHis()}
 ['hVer','hPer','hTipo','hProd','hDe','hAte'].forEach(k=>$('#'+k).onchange=rHis);
-$('#hLimpa').onclick=()=>{$('#hPer').value='tudo';$('#hTipo').value='';$('#hProd').value='';$('#hDe').value=$('#hAte').value='';rHis()};
+$('#hBusca').oninput=rHis;$('#buscaProd').oninput=rProd;$('#buscaCat').oninput=rCat;$('#buscaVen').oninput=rRel;
+$('#hLimpa').onclick=()=>{$('#hBusca').value='';$('#hPer').value='tudo';$('#hTipo').value='';$('#hProd').value='';$('#hDe').value=$('#hAte').value='';rHis()};
 function hisPdfBlob(){const L=hisFiltro(),r=hisRes(L),tr=(t,n)=>String(t).slice(0,n),o=x=>$(x).selectedOptions[0].text,rs=$('#hVer').value=='resumo';
  const per=o('#hPer')+($('#hPer').value=='datas'?' ('+($('#hDe').value||'início')+' a '+($('#hAte').value||'hoje')+')':'');
  const rows=[{s:18,b:1,c:[[40,tr(loja(),40)]]},{s:11,g:2,c:[[40,'Histórico do estoque - '+o('#hVer')]]},
@@ -790,20 +826,29 @@ const Core = (function (root) {
 
   /* Situação de cada compra: os pagamentos quitam as compras mais antigas primeiro.
      Devolve pago, resta, quitada e a data em que a compra foi totalmente paga. */
-  function situacaoCompras(movs, clienteId) {
-    const meus = movs.filter(m => m.clienteId === clienteId);
+  /* Distribui os pagamentos nas compras: o que tem compraId vai direto para aquela compra;
+     o restante paga a compra mais antiga primeiro. */
+  function aloca(movs, clienteId) {
     const ord = (a, b) => a.data.localeCompare(b.data) || a.ts - b.ts;
+    const meus = movs.filter(m => m.clienteId === clienteId);
     const compras = meus.filter(m => m.tipo === 'compra').sort(ord);
-    const pags = meus.filter(m => m.tipo === 'pagamento').sort(ord);
-    let s = 0;
-    const acum = pags.map(p => { s += p.valor; return { ate: s, data: p.data }; });
-    let cumCompra = 0;
+    const ids = new Set(compras.map(c => c.id));
+    const pags = meus.filter(m => m.tipo === 'pagamento').sort(ord).map(p => ({ data: p.data, resto: p.valor, alvo: ids.has(p.compraId) ? p.compraId : null }));
+    const o = {}, falta = {};
+    compras.forEach(c => { o[c.id] = []; falta[c.id] = c.valor; });
+    pags.forEach(p => { if (p.alvo) { const t = Math.min(falta[p.alvo], p.resto); if (t > 0) { o[p.alvo].push({ data: p.data, valor: t }); falta[p.alvo] -= t; p.resto -= t; } } });
+    let pi = 0;
+    compras.forEach(cp => { while (falta[cp.id] > 0 && pi < pags.length) { const p = pags[pi];
+      if (p.resto <= 0) { pi++; continue; }
+      const t = Math.min(falta[cp.id], p.resto); o[cp.id].push({ data: p.data, valor: t }); falta[cp.id] -= t; p.resto -= t; } });
+    return { o, compras };
+  }
+  function situacaoCompras(movs, clienteId) {
+    const { o, compras } = aloca(movs, clienteId);
     return compras.map(c => {
-      cumCompra += c.valor;
-      const pago = Math.max(0, Math.min(c.valor, s - (cumCompra - c.valor)));
-      const resta = c.valor - pago;
+      const ps = o[c.id], pago = ps.reduce((s, x) => s + x.valor, 0), resta = c.valor - pago;
       let quitadaEm = null;
-      if (resta === 0) { const p = acum.find(x => x.ate >= cumCompra); quitadaEm = p && p.data > c.data ? p.data : c.data; }
+      if (resta === 0) { const ult = ps.reduce((m, x) => x.data > m ? x.data : m, ''); quitadaEm = ult && ult > c.data ? ult : c.data; }
       return { ...c, pago, resta, quitada: resta === 0, quitadaEm };
     });
   }
@@ -836,10 +881,10 @@ const Core = (function (root) {
     return d.length <= 11 ? '55' + d : d;
   }
 
-  const api = { hoje, diffDias, addDias, parseMoney, brl, analisar, situacaoCompras, extrato, ciclos, foneWhats };
+  const api = { hoje, diffDias, addDias, parseMoney, brl, analisar, situacaoCompras, aloca, extrato, ciclos, foneWhats };
   return api;
 })(window);
-  const { hoje, diffDias, addDias, parseMoney, brl, analisar, situacaoCompras, extrato, ciclos, foneWhats } = Core;
+  const { hoje, diffDias, addDias, parseMoney, brl, analisar, situacaoCompras, aloca, extrato, ciclos, foneWhats } = Core;
 
   const TEXTO_COBRANCA = 'Você pode pagar à vista ou por Pix. Obrigado!';
   const FORMAS = { avista: 'À vista', pix: 'Pix' };
@@ -889,7 +934,7 @@ const Core = (function (root) {
 
   /* ---------- estado de tela ---------- */
   let view = 'dashboard', filtroCli = 'todos', busca = '', buscaHome = '', modalCliente = null;
-  let filtroRec = { periodo: 'mes', forma: 'todas' };
+  let filtroRec = { periodo: 'mes', forma: 'todas', q: '' };
 
   /* ---------- telas ---------- */
   function avisos() {
@@ -984,6 +1029,7 @@ const Core = (function (root) {
         (periodo === '7d' && diffDias(h, m.data) >= 0 && diffDias(h, m.data) < 7) ||
         (periodo === 'mes' && m.data.startsWith(h.slice(0, 7))))
       .filter(m => forma === 'todas' || grupo(m.forma) === forma)
+      .filter(m => !filtroRec.q || ((cli(m.clienteId) || {}).nome || '').toLowerCase().includes(filtroRec.q.trim().toLowerCase()))
       .sort((a, b) => b.data.localeCompare(a.data) || b.ts - a.ts);
   }
 
@@ -1003,6 +1049,10 @@ const Core = (function (root) {
         <select id="fForma"><option value="todas">Todas as formas</option>
           ${Object.keys(FORMAS).map(k => `<option value="${k}" ${sel(filtroRec.forma, k)}>${FORMAS[k]}</option>`).join('')}</select>
       </div>
+      <input class="search" id="buscaRec" type="search" placeholder="🔎 Buscar cliente" value="${esc(filtroRec.q)}" style="margin-top:10px"><div id="recBox">${recCorpo(ps, tot)}</div>`;
+  }
+  function recCorpo(ps, tot) {
+    return `
       <div class="card" style="margin:12px 0">
         <div class="kpi"><small>Total recebido no filtro</small><b class="ok">${brl(somar(ps))}</b></div>
         <div class="grid" style="margin-top:8px">
@@ -1062,7 +1112,7 @@ const Core = (function (root) {
 
   /* ---------- cliente ---------- */
   function cardCompra(m) {
-    const itens = (m.itens || []).map(i => `<li><span style="color:var(--txt)">${fmtQtd(i.qtd)}× ${esc(i.nome)}</span><span>${brl(Math.round(i.qtd * i.preco))}</span></li>`).join('')
+    const itens = (m.itens || []).map(i => `<li${i.preco < 0 ? ' style="color:#d00000"' : ''}><span style="color:${i.preco < 0 ? '#d00000' : 'var(--txt)'}">${fmtQtd(i.qtd)}× ${esc(i.nome)}</span><span${i.preco < 0 ? ' style="color:#d00000"' : ''}>${brl(Math.round(i.qtd * i.preco))}</span></li>`).join('')
       || `<li><span style="color:var(--txt)">${esc(m.desc || 'Compra')}</span></li>`;
     const sit = m.quitada
       ? `<small class="ok"><b>✅ CONTA PAGA</b>${m.quitadaEm ? ' em ' + fdata(m.quitadaEm) : ''}</small>`
@@ -1174,6 +1224,9 @@ const Core = (function (root) {
         <label>Custo total dos produtos (R$) <small class="mut">opcional</small><input name="custo" inputmode="numeric" data-money placeholder="0,00"></label>
         <div class="hint" style="margin-top:-6px">Lucro = valor da compra − custo. Se deixar vazio, tudo o que o cliente pagar conta como lucro.</div>
         <label>Data da compra<input type="date" name="data" value="${hoje()}" max="${hoje()}" required></label>
+        <details id="dPg"><summary>Já recebeu pagamentos desta compra? (opcional)</summary><div class="form" style="margin-top:8px">
+          <div class="hint">Informe cada pagamento com a data em que foi recebido. Eles entram no Histórico de lucros nessas datas.</div>
+          <div id="pgl" class="form"></div><button type="button" class="btn" id="addPg">＋ Adicionar pagamento</button></div></details>
         <details><summary>Prazo para pagar: ${prazo()} dias (mudar)</summary><div class="form" style="margin-top:8px">
           <label>Vencimento do pagamento<input type="date" name="venc" value="${addDias(hoje(), prazo())}" required></label>
           <div class="chips">${[7, 15, 30, 45].map(n => `<button type="button" class="chip" data-act="prazo" data-n="${n}">+${n} dias</button>`).join('')}</div></div></details>
@@ -1196,6 +1249,12 @@ const Core = (function (root) {
     };
     form.addEventListener('input', calc);
     form._add(false); calc();
+    const pgLinha = () => `<div class="linha pgx"><label>Valor pago (R$)<input class="p-v" inputmode="numeric" data-money placeholder="0,00"></label>
+        <label>Data do pagamento<input type="date" class="p-d" value="${hoje()}" max="${hoje()}"></label>
+        <label>Forma<select class="p-f">${Object.keys(FORMAS).map(k => `<option value="${k}">${FORMAS[k]}</option>`).join('')}</select></label>
+        <div class="sub"><button type="button" class="btn ghost sm p-x">Remover</button></div></div>`;
+    $('#addPg').onclick = () => { $('#pgl').insertAdjacentHTML('beforeend', pgLinha()); $('#dPg').open = true; };
+    $('#pgl').onclick = e => { const x = e.target.closest('.p-x'); if (x) x.closest('.pgx').remove(); };
     picker(form, clientes, cid);
     form.data.onchange = () => { form.venc.value = addDias(form.data.value, prazo()); };
     form.onsubmit = e => {
@@ -1212,7 +1271,13 @@ const Core = (function (root) {
       if (c.limite && a.saldo + valor > c.limite &&
         !confirm(`Passa do limite de ${brl(c.limite)} (ficaria ${brl(a.saldo + valor)}). Lançar mesmo assim?`)) return;
       if (f.get('venc') < f.get('data')) return toast('Vencimento anterior à compra');
-      FD().movs.push({ id: uid(), clienteId: id, tipo: 'compra', valor, itens,
+      const pgs = [...form.querySelectorAll('.pgx')].map(l => ({ v: parseMoney(l.querySelector('.p-v').value), d: l.querySelector('.p-d').value, forma: l.querySelector('.p-f').value })).filter(p => p.v || p.d !== hoje());
+      if (pgs.some(p => p.v <= 0 || !p.d)) return toast('Confira valor e data dos pagamentos');
+      if (pgs.some(p => p.d > hoje())) return toast('Data de pagamento no futuro');
+      if (pgs.reduce((s, p) => s + p.v, 0) > valor) return toast('Os pagamentos somam mais que a compra');
+      const novoId = uid();
+      pgs.forEach((p, i) => FD().movs.push({ id: uid(), clienteId: id, tipo: 'pagamento', valor: p.v, forma: p.forma, data: p.d, obs: '', ts: Date.now() + i + 1, compraId: novoId }));
+      FD().movs.push({ id: novoId, clienteId: id, tipo: 'compra', valor, itens,
         desc: itens.map(i => `${fmtQtd(i.qtd)}x ${i.nome}`).join(', '),
         data: f.get('data'), venc: f.get('venc'), ts: Date.now(), custo: Math.min(valor, parseMoney(f.get('custo') || '0') || 0) });
       salvar(); toast('Compra registrada'); voltar(id);
@@ -1236,6 +1301,7 @@ const Core = (function (root) {
         <div class="hint" id="hTroco"></div>
         <details><summary>Mais opções (data e observação)</summary><div class="form" style="margin-top:8px">
           <label>Data do pagamento<input type="date" name="data" value="${hoje()}" max="${hoje()}" required></label>
+          <label>Referente a qual compra?<select name="compra" id="selCompra"><option value="">Mais antiga em aberto (automático)</option></select></label>
           <label>Observação<input name="obs" autocomplete="off" placeholder="opcional"></label></div></details>
         <button class="btn green block">Confirmar recebimento</button>
         <button type="button" class="btn ghost" data-act="voltar" data-id="${modalCliente || ''}">Cancelar</button>
@@ -1245,6 +1311,7 @@ const Core = (function (root) {
     const atualizar = () => {
       const a = atual();
       $('#hSaldo').textContent = `Saldo devedor: ${brl(a.saldo)}` + (a.vencido ? ` · vencido: ${brl(a.vencido)}` : '');
+      $('#selCompra').innerHTML = '<option value="">Mais antiga em aberto (automático)</option>' + situacaoCompras(FD().movs, form.cliente.value).filter(c => !c.quitada).map(c => `<option value="${c.id}">${c.data.split('-').reverse().join('/')} · ${esc(String(c.desc || '').slice(0, 36))} · falta ${brl(c.resta)}</option>`).join('');
       form.valor.value = '';
       troco();
       form.valor.focus();
@@ -1270,6 +1337,7 @@ const Core = (function (root) {
       const forma = f.get('forma'), entregue = parseMoney(f.get('entregue'));
       const mov = { id: uid(), clienteId: id, tipo: 'pagamento', valor, forma, data: f.get('data'),
         obs: f.get('obs').trim(), ts: Date.now() };
+      if (f.get('compra')) mov.compraId = f.get('compra');
       if (forma === 'avista' && entregue >= valor) { mov.entregue = entregue; mov.troco = entregue - valor; }
       FD().movs.push(mov); salvar(); render();
       const resta = conta(id).saldo;
@@ -1324,7 +1392,7 @@ const Core = (function (root) {
   function abrirComprovante(id, ateId) {
     const c = cli(id), txt = textoComprovante(id, ateId);
     abrir('Comprovante — ' + c.nome, `
-      <textarea id="txtOut" rows="14" readonly style="font-family:monospace;font-size:.82rem">${esc(txt)}</textarea>
+      <textarea id="txtOut" rows="14" readonly style="font-family:monospace;font-size:1.05rem;line-height:1.45">${esc(txt)}</textarea>
       <a class="btn green block" style="text-align:center;text-decoration:none;line-height:1.9"${ANDROID ? '' : ' target="_blank" rel="noopener"'}
         href="${zapUrl(c.telefone, txt)}">💬 Enviar pelo WhatsApp${c.telefone ? '' : ' (escolher contato)'}</a>
       <div class="row" style="margin-top:8px"><button class="btn" data-act="copiarTxt">📋 Copiar</button>
@@ -1641,7 +1709,7 @@ const Core = (function (root) {
       if (m.saleId || m.tipo === 'compra' && m.vendaId) return toast('Esta compra veio de uma venda. Para desfazer, cancele a venda em “Vendas de hoje”.');
       const q = m.tipo === 'pagamento' ? `Estornar o pagamento de ${brl(m.valor)}?` : `Excluir a compra de ${brl(m.valor)}?`;
       if (!confirm(q)) return;
-      FD().movs = FD().movs.filter(x => x.id !== d.id); salvar(); toast('Removido'); voltar(m.clienteId);
+      FD().movs = FD().movs.filter(x => x.id !== d.id && x.compraId !== d.id); salvar(); toast('Removido'); voltar(m.clienteId);
     },
     delCliente(d) {
       const c = cli(d.id), a = conta(d.id);
@@ -1668,6 +1736,7 @@ const Core = (function (root) {
   root.addEventListener('input', e => {
     if (e.target.id === 'busca') { busca = e.target.value; $('#listaCli').innerHTML = listaClientes(); }
     if (e.target.closest && e.target.closest('#fCfg')) atualizarPrevia();
+    if (e.target.id === 'buscaRec') { filtroRec.q = e.target.value; const ps = pagamentosFiltrados(), tot = Object.fromEntries(Object.keys(FORMAS).map(k => [k, 0])); ps.forEach(m => { tot[grupo(m.forma)] += m.valor; }); $('#recBox').innerHTML = recCorpo(ps, tot); }
     if (e.target.id === 'buscaHome') { buscaHome = e.target.value; $('#resHome').innerHTML = blocoHome(); }
   });
   root.addEventListener('change', e => {
@@ -1700,22 +1769,14 @@ const Core = (function (root) {
       desc: itens.map(i => `${fmtQtd(i.qtd)}x ${i.nome}`).join(', '), data: hoje(), venc, ts: Date.now(), saleId: s.id });
     return id;
   }
-  function pagos() { const o = {};
-    FD().clientes.forEach(c => {
-      const compras = FD().movs.filter(m => m.clienteId === c.id && m.tipo === 'compra').sort((a, b) => a.data.localeCompare(b.data) || a.ts - b.ts);
-      const pags = FD().movs.filter(m => m.clienteId === c.id && m.tipo === 'pagamento').sort((a, b) => a.data.localeCompare(b.data) || a.ts - b.ts).map(p => ({ data: p.data, resto: p.valor }));
-      let pi = 0;
-      compras.forEach(cp => { let falta = cp.valor; o[cp.id] = [];
-        while (falta > 0 && pi < pags.length) { const t = Math.min(falta, pags[pi].resto); if (t > 0) o[cp.id].push({ data: pags[pi].data, valor: t });
-          falta -= t; pags[pi].resto -= t; if (pags[pi].resto <= 0) pi++; } });
-    }); return o; }
-  function removeCompra(fid) { FD().movs = FD().movs.filter(m => m.id !== fid); }
+  function pagos() { const o = {}; FD().clientes.forEach(c => Object.assign(o, aloca(FD().movs, c.id).o)); return o; }
+  function removeCompra(fid) { FD().movs = FD().movs.filter(m => m.id !== fid && m.compraId !== fid); }
   function addCli(nome, tel) {
     const c = { id: uid(), criado: hoje(), nome: nome.trim(), telefone: String(tel || '').replace(/\D/g, ''), limite: 0, obs: '' };
     FD().clientes.push(c); salvar(); return c;
   }
   function situ() { const o = {}; FD().clientes.forEach(c => situacaoCompras(FD().movs, c.id).forEach(m => { o[m.id] = m; })); return o; }
-  function manuais() { return FD().movs.filter(m => m.tipo === 'compra' && !m.saleId).map(m => ({ id: m.id, valor: m.valor, custo: m.custo || 0, data: m.data, ts: m.ts, nome: (cli(m.clienteId) || {}).nome || '', desc: m.desc })); }
+  function manuais() { return FD().movs.filter(m => m.tipo === 'compra' && (!m.saleId || !((typeof db !== 'undefined' && db.sales) || []).some(s => s.id == m.saleId))).map(m => ({ id: m.id, valor: m.valor, custo: m.custo || 0, data: m.data, ts: m.ts, nome: (cli(m.clienteId) || {}).nome || '', desc: m.desc })); }
   return { manuais, render, cli, fmtTel, confereLimite, lancaCompra, removeCompra, addCli, situ, pagos, brl, hoje,
     receber: cid => formPagamento(cid), clientes: () => FD().clientes, saldo: id => conta(id).saldo, prazo,
     temFiado: () => FD().clientes.length > 0 || FD().movs.length > 0 };
@@ -1815,7 +1876,7 @@ function lcVendHtml(d,pid){const P=lcPags(),sit=FP.situ(),L=lcVendData(d,pid),fa
  let h=lcTopo(1)+`<div class="hero"><div class="h-l">VENDAS · ${lcTit(d).toUpperCase()}</div><div class="h-v">${R(fat)}</div><div class="h-s">${nome} · ${NV} venda${NV==1?'':'s'}</div><div class="h-c"><div><span>Lucro</span><b>${R(luc)}</b></div><div><span>Margem</span><b>${fat?(luc/fat*100).toFixed(1).replace('.',','):'0'}%</b></div></div></div>`;
  for(const g of P.filter(p=>pid=='all'||p.id==pid)){const G=L.filter(v=>(v.p==g.id)||(g.id=='din'&&!P.some(p=>p.id==v.p))),sub=G.reduce((a,v)=>a+v.fat,0);
   h+=`<div class="lc-sh" style="background:${g.c}"><span>${g.n} · ${G.filter(v=>!v.so).length} venda${G.filter(v=>!v.so).length==1?'':'s'}</span><span>${R(sub)}</span></div><div class="lc-vl">`
-  +(G.map(v=>{const s=v.s;if(v.so)return `<div class="lc-vi"><div><b>${v.man?'Pagamento <sup title="compra manual (caderno)" style="color:#8a98a0;font-size:10px;font-weight:700">M</sup>':'Recebimento · venda nº '+s.id}</b><small>${lcData(v.d)}${s.cliente?' · '+esc(s.cliente):''}</small>${v.man?'':`<small>cliente pagou ${R(v.pg)}</small>`}</div><div style="text-align:right"><b>${v.man?R(v.pg):'—'}</b><small class="g">lucro ${R(v.luc)}</small></div></div>`;return `<div class="lc-vi"><div><b>Venda nº ${s.id}</b><small>${d.length==10?'':s.ts?dkey(s.ts).slice(8)+'/'+dkey(s.ts).slice(5,7)+' · ':''}${hora(s.ts)}${s.cliente?' · '+esc(s.cliente):''}</small><small>${s.items.map(i=>i.qtd+'x '+esc(i.ref)).join(', ')}</small>${s.desc?`<small>desconto ${R(s.desc)}</small>`:''}</div>
+  +(G.map(v=>{const s=v.s;if(v.so)return `<div class="lc-vi"><div><b>${v.man?'Pagamento <sup title="compra manual (caderno)" style="color:#8a98a0;font-size:10px;font-weight:700">M</sup>':'Recebimento · venda nº '+s.id}</b><small>${dLongK(v.d)}${s.cliente?' · '+esc(s.cliente):''}</small>${v.man?'':`<small>cliente pagou ${R(v.pg)}</small>`}</div><div style="text-align:right"><b>${v.man?R(v.pg):'—'}</b><small class="g">lucro ${R(v.luc)}</small></div></div>`;return `<div class="lc-vi"><div><b>Venda nº ${s.id}</b><small>${dLong(s.ts)} · ${hora(s.ts)}${s.cliente?' · '+esc(s.cliente):''}</small><small>${s.items.map(i=>i.qtd+'x '+esc(i.ref)).join(', ')}</small>${s.desc?`<small>desconto ${R(s.desc)}</small>`:''}</div>
    <div style="text-align:right"><b>${R(v.fat)}</b><small class="g">lucro ${g.id=='fia'?'só ao receber':R(v.luc)}</small>${g.id=='fia'?lcFiLine(s,sit):''}<button class="b s sm" data-rc="${s.id}" type="button" style="margin-top:4px">Comprovante</button></div></div>`}).join('')||'<div class="lc-vi" style="color:var(--mut)">Nenhuma venda neste período.</div>')+'</div>'}
  return h}
 
@@ -2001,6 +2062,14 @@ $('#pdfmX').onclick=()=>$('#pdfm').classList.remove('on');
 $('#hVerRel').onclick=()=>{$('#pdfmC').innerHTML=hisRelHtml();$('#pdfm').classList.add('on')};
 $('#autX').onclick=()=>$('#aut').classList.remove('on');
 $('#burger').onclick=()=>document.body.classList.add('menu');
+const _show=show,navPil=[];
+show=function(t,np){const de=window.aba;_show(t);$('#voltar').hidden=(t=='inicio');if(!np&&de&&de!==t){navPil.push(de);if(navPil.length>30)navPil.shift();try{history.pushState({n:1},'')}catch(e){}}};
+function voltarAcao(){for(const s of ['#pdfm','#rep','#rec','#aut']){const m=$(s);if(m&&m.classList.contains('on')){m.classList.remove('on');return 'modal'}}
+ if(window.aba=='hist'&&lcNav.length>0){lcNav.pop();rLuc();scrollTo(0,0);return 'sub'}
+ const t=navPil.pop();if(t){show(t,true);return 'tela'}
+ if(window.aba!=='inicio'){show('inicio',true);return 'tela'}return ''}
+$('#voltar').onclick=()=>{if(history.state&&history.state.n){history.back()}else voltarAcao()};
+addEventListener('popstate',()=>{const r=voltarAcao();if(r=='modal'||r=='sub'){try{history.pushState({n:1},'')}catch(e){}}});
 $('#ov').onclick=()=>document.body.classList.remove('menu');
 $('#goCfg').onclick=()=>show('cfg');
 $('#bkBan').onclick=()=>{document.body.classList.remove('menu');show('cfg');setTimeout(()=>{const b=$('#expBtn');b.scrollIntoView({block:'center'})},50)};
