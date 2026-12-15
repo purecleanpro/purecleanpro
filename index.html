@@ -109,7 +109,7 @@ td.h-q{text-align:center}
 #ov{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:15;display:none}body.menu #ov{display:block}
 #side{position:fixed;top:0;left:0;bottom:0;width:300px;max-width:86vw;background:#06485e;color:#fff;z-index:20;display:flex;flex-direction:column;transform:translateX(-100%);transition:transform .2s;overflow-y:auto}
 body.menu #side{transform:none}
-.sd-head{padding:20px 16px 16px;border-bottom:1px solid rgba(255,255,255,.15)}.sd-id{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}.sd-logo{background:#fff;border-radius:14px;padding:8px;margin-bottom:14px}.sd-logo img{display:block;margin:auto;max-width:100%;max-height:130px}
+.sd-head{padding:20px 16px 16px;border-bottom:1px solid rgba(255,255,255,.15)}.sd-id{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}.sd-logo{background:#fff;border-radius:14px;padding:0;margin-bottom:14px;overflow:hidden;border:1px solid rgba(255,255,255,.35)}.sd-logo img{display:block;width:100%;aspect-ratio:2/1;object-fit:cover;object-position:center}
 .sd-head h1{font-size:25px;margin:0;line-height:1.2;color:#fff}
 .pill{background:none;border:1.5px solid #2fd0ec;color:#2fd0ec;border-radius:999px;padding:4px 12px;font:inherit;font-size:12px;font-weight:700;cursor:pointer}
 #nav{padding:12px 10px 6px;display:flex;flex-direction:column;gap:6px}
@@ -129,14 +129,14 @@ body.menu #side{transform:none}
 .pz-lg i{width:12px;height:12px;border-radius:4px}.pz-lg span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pz-lg em{font-style:normal;color:var(--mut);text-align:right;font-size:13px}
 .pz-ch{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .cupom{background:#fff;color:#3f4756;font:400 16px/1.4 Inter,"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;width:360px;max-width:100%;margin:0 auto 14px;padding:0;border-radius:6px;box-shadow:0 0 0 1px var(--line);overflow:hidden}
-.cp-b{padding:20px 20px 22px}.cp-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.cp-h{background:#f3f7f9;padding:18px 20px 14px;border-bottom:1px solid #e1e8ec}.cp-b{padding:6px 20px 22px}.cp-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
 .cp-lg{max-width:46%;max-height:70px;object-fit:contain;display:block}.cp-lj{font-weight:800;font-size:15px;line-height:1.25;color:#111;text-transform:uppercase}
-.cp-rc{font-size:24px;font-weight:800;text-align:right;line-height:1.1;color:#111;padding-top:2px}
-.cp-cl{margin-top:18px;font-weight:700;font-size:17px;color:#111}.cp-cm{color:#7a8494;font-size:14px}
+.cp-rc{font-size:16px;font-weight:800;text-align:right;line-height:1.15;color:#111;padding-top:2px}.cp-rc b{display:block;font-size:24px;font-weight:800}
+.cp-cl{margin-top:14px;font-weight:700;font-size:17px;color:#111}.cp-cr{display:block;margin-top:6px;font-size:15px;font-weight:700;color:#111;word-break:break-word}.cp-cr small{display:block;font-size:11px;font-weight:400;color:#7a8494;letter-spacing:.5px;text-transform:uppercase;line-height:1.2}.cp-cl small{display:block;font-weight:400;font-size:12px;color:#7a8494;letter-spacing:.5px;text-transform:uppercase}.cp-cm{color:#7a8494;font-size:14px;font-weight:400}.cp-un{display:block;font-size:12px;color:#2563eb;margin-top:2px}
 .cp-q{margin-top:18px;font-weight:700;font-size:15px;color:#111}.cp-hr{border-top:3px solid #3f4756;margin:8px 0 0}
 .cp-it{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid #eceff3;font-size:15px}.cp-it span:first-child{min-width:0}.cp-it b{color:#111}.cp-it em{font-style:normal;color:#7a8494}
 .cp-tt{margin-top:14px;text-align:right;font-size:16px;line-height:1.9}.cp-tot{font-size:22px;font-weight:800;color:#111}.cp-neg{color:#d00000}.cp-mut{color:#7a8494;font-size:14px}
-.cp-ft{border-top:3px solid #3f4756;text-align:center;padding:14px 12px 20px}.cp-ft b{display:block;color:#111}.cp-ft i{display:block;font-size:14px;color:#3f4756;margin-top:2px}.cp-ft small{display:block;color:#7a8494;font-size:14px;margin-top:4px}
+.cp-ft{border-top:3px solid #3f4756;text-align:center;padding:14px 12px 20px}.cp-ft b{display:block;color:#111}.cp-ft i{display:block;font-size:14px;color:#3f4756;margin-top:2px}.cp-ft u{display:block;text-decoration:none;font-size:14px;color:#2563eb;margin-top:3px}.cp-ft small{display:block;color:#7a8494;font-size:14px;margin-top:4px}
 .cp-x{margin:12px 0 0;text-align:center;font-weight:800;border:2px solid #b3261e;color:#b3261e;padding:4px;border-radius:4px}
 .cupom b{font-weight:700}
 .b.ico{display:inline-flex;align-items:center;justify-content:center;padding:10px 14px}
@@ -290,7 +290,7 @@ button.b.sh{width:52px;min-width:52px;height:44px;padding:0;display:inline-flex;
 <div id="ov"></div>
 <aside id="side">
  <div class="sd-head"><div class="sd-logo" id="sdLogo" hidden><img id="logoImg" alt="Logo da loja"></div><div class="sd-id"><div><h1 id="lojaNome">PURE CLEAN PRO</h1><p id="slogan"></p></div><button class="pill" id="goCfg">EDITAR</button></div></div>
- <div id="nav"><button data-t="inicio"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg><span>Início</span></button><button data-t="venda"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.5 12h11l2-8H6"/></svg><span>Vender</span></button><button data-t="rel"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2V2z"/><path d="M9 8h6M9 12h6"/></svg><span>Vendas de hoje</span></button><button data-t="estoque"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 7v10l9 4 9-4V7"/><path d="M12 11v10"/></svg><span>Estoque</span></button><button data-t="prod"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>Cadastrar produtos</span></button><button data-t="hist"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Histórico</span></button><button data-t="fiado"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></svg><span>Fiado</span></button><button data-t="cat"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4l-7.2 7.2a2 2 0 01-2.8 0L3 13V3h10l7.6 7.6a2 2 0 010 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg><span>Catálogo</span></button><button data-t="cfg"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg><span>Configurações</span></button></div>
+ <div id="nav"><button data-t="inicio"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg><span>Início</span></button><button data-t="venda"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.5 12h11l2-8H6"/></svg><span>Vender</span></button><button data-t="rel"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2V2z"/><path d="M9 8h6M9 12h6"/></svg><span>Vendas de hoje</span></button><button data-t="estoque"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 7v10l9 4 9-4V7"/><path d="M12 11v10"/></svg><span>Estoque</span></button><button data-t="prod"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>Cadastrar produtos</span></button><button data-t="hist"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Histórico</span></button><button data-t="fiado"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></svg><span>Fiado</span></button><button data-t="cat"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4l-7.2 7.2a2 2 0 01-2.8 0L3 13V3h10l7.6 7.6a2 2 0 010 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg><span>Catálogo</span></button><button data-t="cfg"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg><span>Configurações</span></button><button data-t="lixo"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg><span>Lixeira</span></button></div>
  <div class="sd-send"><button class="b" id="btnRel"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>Enviar relatório do dia</button></div>
  <button class="sd-ban" id="bkBan"><span><b>Faça o backup</b><small>Exporte seus dados e fotos</small></span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
 </aside>
@@ -324,7 +324,7 @@ button.b.sh{width:52px;min-width:52px;height:44px;padding:0;display:inline-flex;
    <label>Vencimento do pagamento<input type="date" id="fVenc"></label>
    <button class="b s bord sm" id="fNovo" type="button" style="margin-bottom:10px">+ Cadastrar novo cliente</button>
    <div id="fNovoBox" hidden style="border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:10px"><label>Nome<input id="fnNome" autocomplete="off"></label><label>WhatsApp (opcional)<input id="fnTel" inputmode="tel" placeholder="(11) 99999-9999"></label><div class="row"><button class="b" id="fnSalva" type="button">Salvar cliente</button><button class="b s" id="fnCancel" type="button">Cancelar</button></div></div></div>
-  <label>Nome do cliente (opcional)<input id="cNome"></label>
+  <label>Nome do cliente (opcional)<input id="cNome" list="cNomes" autocomplete="off"><datalist id="cNomes"></datalist></label>
   <label>WhatsApp do cliente (opcional)<input id="cTel" inputmode="tel" placeholder="(11) 99999-9999"></label>
   <button class="b" id="fin" style="width:100%">Finalizar venda</button>
   <button class="b d" id="cancV" style="width:100%;margin-top:8px">Cancelar venda (cliente desistiu)</button></div>
@@ -382,13 +382,14 @@ button.b.sh{width:52px;min-width:52px;height:44px;padding:0;display:inline-flex;
   <p class="dica" style="margin:10px 0 0">O botão do WhatsApp envia só texto. Para mandar com fotos, baixe o PDF e anexe na conversa (no celular, use Compartilhar PDF).</p></div>
 </section>
 
+<section id="lixo"><div class="card"><h2>Lixeira</h2><p class="dica">Tudo o que você exclui (produtos, vendas, lançamentos de estoque, clientes e lançamentos do Fiado, proprietários e anos do histórico) fica aqui. Toque em <b>Recuperar</b> para adicionar de volta ao sistema.</p><div id="lixoLista"></div><button class="b d" id="lixoVazio" hidden style="margin-top:12px">Esvaziar lixeira</button></div></section>
 <section id="pgdia"><div id="pgdiaBox"></div></section>
 <section id="cfg">
  <div class="card"><h2>Loja</h2><label>Nome da loja (aparece nos relatórios)<input id="loja"></label>
   <label>Slogan (aparece no topo e no comprovante)<input id="slg" placeholder="Ex.: Qualidade que você confia"></label>
   <div style="margin-bottom:10px"><span style="font-size:13px;color:var(--mut)">Foto ou logo da loja (aparece no menu, acima do nome)</span>
    <div class="row" style="margin-top:4px"><label class="b s bord" style="margin:0;cursor:pointer">Tirar foto<input type="file" id="logoCam" accept="image/*" capture="environment" hidden></label><label class="b s bord" style="margin:0;cursor:pointer">Escolher da galeria ou arquivos<input type="file" id="logoFile" accept="image/*" hidden></label><button class="b d sm" type="button" id="logoDel" hidden>Remover foto</button></div><div id="logoPv" style="margin-top:8px"></div></div></div>
- <div class="card"><h2>Fotos dos produtos</h2><p class="dica">Padroniza todas as fotos já cadastradas no mesmo formato da vitrine (4:3), tira as bordas brancas e deixa a imagem mais nítida. Fotos novas já entram padronizadas.</p>
+ <div class="card"><h2>Fotos dos produtos e da loja</h2><p class="dica">Padroniza todas as fotos de produtos já cadastradas no formato da vitrine (4:3) e a foto da loja (a do slogan) no formato largo 2:1, tira as bordas brancas e deixa a imagem mais nítida. Fotos novas já entram padronizadas.</p>
   <button class="b" id="padBtn" type="button">Padronizar e melhorar fotos</button><p class="dica" id="padSt" style="margin:10px 0 0"></p></div>
  <div class="card" id="instCard"><h2>Instalar como aplicativo</h2><p class="dica">Coloque o sistema na tela inicial do celular, com ícone próprio, e abra como um aplicativo, até sem internet.</p>
   <button class="b" id="instBtn" type="button" hidden>Instalar aplicativo</button><p class="dica" id="instSt" style="margin:8px 0 0"></p></div>
@@ -410,7 +411,7 @@ button.b.sh{width:52px;min-width:52px;height:44px;padding:0;display:inline-flex;
    <div class="pay" style="margin-top:6px"><label><input type="radio" name="impModo" value="mesclar" checked>Mesclar<small style="display:block;opacity:.8">junta com o que já existe</small></label><label><input type="radio" name="impModo" value="substituir">Substituir<small style="display:block;opacity:.8">apaga e usa só o arquivo</small></label></div></div>
   <div class="row"><button class="b" id="expBtn" type="button">Exportar tudo</button><label class="b" style="margin:0;cursor:pointer;display:inline-block;background:var(--blue);color:#fff;border-radius:6px;padding:10px 16px;font-weight:600;font-size:inherit">Importar tudo<input type="file" id="impFile" accept=".json,.estq,application/json,text/plain,.pdf,application/pdf" hidden></label></div>
   <p class="dica" id="impSt" style="margin:10px 0 0"></p></div>
- <div class="card"><h2>Proprietários</h2><p class="dica">Eles recebem o resumo das vendas no WhatsApp.</p>
+ <div class="card"><h2>Proprietários</h2><label>Instagram da empresa (aparece no rodapé do comprovante)<input id="insta" placeholder="@suaempresa" autocapitalize="none" autocorrect="off"></label><p class="dica">Eles recebem o resumo das vendas no WhatsApp.</p>
   <div class="fg"><label>Nome<input id="dNome"></label><label>WhatsApp com DDD<input id="dTel" inputmode="tel" placeholder="(11) 99999-9999"></label></div>
   <button class="b" id="addDono">Adicionar proprietário</button><div id="donos" style="margin-top:12px"></div></div>
 </section>
@@ -465,7 +466,7 @@ document.addEventListener('input',e=>{if(e.target.classList&&e.target.classList.
 
 
 /* navegação */
-function show(t){$$('section').forEach(s=>s.classList.toggle('on',s.id==t));$$('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.t==t));$('#topTit').textContent=($('#nav button.on')||{textContent:window.pgTit||''}).textContent.trim();document.body.classList.remove('menu');if(window.aba!==t)scrollTo(0,0);window.aba=t;({inicio:rInicio,estoque:rEst,venda:rVenda,cat:rCat,prod:rProd,rel:rRel,hist:rHis,fiado:rFiado,pgdia:rPgDia,cfg:rCfg}[t])()}
+function show(t){$$('section').forEach(s=>s.classList.toggle('on',s.id==t));$$('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.t==t));$('#topTit').textContent=($('#nav button.on')||{textContent:window.pgTit||''}).textContent.trim();document.body.classList.remove('menu');if(window.aba!==t)scrollTo(0,0);window.aba=t;({inicio:rInicio,estoque:rEst,venda:rVenda,cat:rCat,prod:rProd,rel:rRel,hist:rHis,fiado:rFiado,pgdia:rPgDia,cfg:rCfg,lixo:rLixo}[t])()}
 $$('#nav button').forEach(b=>b.onclick=()=>show(b.dataset.t));
 
 /* estoque */
@@ -514,17 +515,18 @@ function bordaBranca(i){const k=Math.min(1,240/Math.max(i.width,i.height)),w=Mat
  const d=x.getImageData(0,0,w,h).data;let x0=w,y0=h,x1=-1,y1=-1;
  for(let y=0;y<h;y++)for(let a=0;a<w;a++){const p=(y*w+a)*4;if(d[p]<246||d[p+1]<246||d[p+2]<246){if(a<x0)x0=a;if(a>x1)x1=a;if(y<y0)y0=y;if(y>y1)y1=y}}
  if(x1<x0||y1<y0)return[0,0,i.width,i.height];const m=-3/k,sx=Math.max(0,x0/k-m),sy=Math.max(0,y0/k-m),ex=Math.min(i.width,(x1+1)/k+m),ey=Math.min(i.height,(y1+1)/k+m);return[sx,sy,ex-sx,ey-sy]}
-function tile43(i,trim){const[sx,sy,sw,sh]=trim?bordaBranca(i):[0,0,i.width,i.height],ow=800,oh=600,r=sw/sh,c=document.createElement('canvas');c.width=ow;c.height=oh;const x=c.getContext('2d');x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';
- if(r>1.17&&r<1.5)x.drawImage(i,sx,sy,sw,sh,0,0,ow,oh);
+function tile43(i,trim,ow,oh){const[sx,sy,sw,sh]=trim?bordaBranca(i):[0,0,i.width,i.height],r=sw/sh,t=(ow=ow||800)/(oh=oh||600),c=document.createElement('canvas');c.width=ow;c.height=oh;const x=c.getContext('2d');x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';
+ if(r>t*.88&&r<t*1.125)x.drawImage(i,sx,sy,sw,sh,0,0,ow,oh);
  else{x.fillStyle='#fff';x.fillRect(0,0,ow,oh);if('filter' in x){x.filter='blur(24px) saturate(1.2)';const k=Math.max(ow/sw,oh/sh)*1.15;x.drawImage(i,sx,sy,sw,sh,(ow-sw*k)/2,(oh-sh*k)/2,sw*k,sh*k);x.filter='none'}
   const f=Math.min(ow/sw,oh/sh,1.25);x.drawImage(i,sx,sy,sw,sh,(ow-sw*f)/2,(oh-sh*f)/2,sw*f,sh*f)}
  nitido(c,.45);return c}
 function fotoJpg(f,cb){const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>cb(tile43(i,false).toDataURL('image/jpeg',.86));i.src=r.result};r.readAsDataURL(f)}
-function padFoto(url,cb){const i=new Image();i.onload=()=>cb(tile43(i,true).toDataURL('image/jpeg',.86));i.onerror=()=>cb(url);i.src=url}
-$('#padBtn').onclick=async()=>{const L=db.prods.filter(p=>p.foto);if(!L.length)return alert('Nenhum produto com foto.');
- if(!confirm('Padronizar '+L.length+' foto(s) no formato 4:3, sem bordas brancas e mais nítidas? Recomendo usar "Exportar tudo" antes.'))return;
- const st=$('#padSt');let n=0;for(const p of L){st.textContent='Processando '+(++n)+' de '+L.length+'...';p.foto=await new Promise(r=>padFoto(p.foto,r))}
- save();st.textContent=L.length+' foto(s) padronizadas.';rUso()};
+function padFoto(url,cb,ow,oh){const i=new Image();i.onload=()=>cb(tile43(i,true,ow,oh).toDataURL('image/jpeg',.86));i.onerror=()=>cb(url);i.src=url}
+$('#padBtn').onclick=async()=>{const L=db.prods.filter(p=>p.foto),lg=db.cfg.logo,tot=L.length+(lg?1:0);if(!tot)return alert('Nenhum produto com foto e nenhuma foto da loja.');
+ if(!confirm('Padronizar '+L.length+' foto(s) de produto (4:3) e '+(lg?'a foto da loja (2:1)':'sem foto da loja')+', sem bordas brancas e mais nítidas? Recomendo usar "Exportar tudo" antes.'))return;
+ const st=$('#padSt');let n=0;for(const p of L){st.textContent='Processando '+(++n)+' de '+tot+'...';p.foto=await new Promise(r=>padFoto(p.foto,r))}
+ if(lg){st.textContent='Processando '+(++n)+' de '+tot+' (foto da loja)...';db.cfg.logo=await new Promise(r=>padFoto(lg,r,800,400));rLogo()}
+ save();st.textContent=tot+' foto(s) padronizadas.';rUso()};
 $('#foto').onchange=$('#fotoCam').onchange=e=>{const f=e.target.files[0];if(!f)return;fotoJpg(f,u=>{foto=u;$('#pv').innerHTML=`<img class="pv" src="${foto}" alt="">`});e.target.value=''};
 function limpa(){$('#fp').reset();$('#fp').pid.value='';foto='';$('#pv').innerHTML='';$('#fTit').textContent='Novo produto'}
 $('#cancel').onclick=limpa;
@@ -545,7 +547,7 @@ $('#repOk').onclick=()=>{const p=db.prods.find(x=>x.id==repId),q=+$('#repQ').val
  db.entradas.push({ts:Date.now(),pid:p.id,ref:p.ref,marca:p.marca,qtd:q,custo:p.compra});save();$('#rep').classList.remove('on');repId=null;rProd()};
 $('#repQ').onkeydown=e=>{if(e.key=='Enter'){e.preventDefault();$('#repOk').click()}};
 function edit(id){show('prod');const p=db.prods.find(x=>x.id==id),f=$('#fp');f.pid.value=id;['ref','marca','desc','qtd','compra','venda','ideal'].forEach(k=>f[k].value=(k=='compra'||k=='venda')?fm(p[k]):p[k]);foto=p.foto||'';$('#pv').innerHTML=foto?`<img class="pv" src="${foto}" alt="">`:'';$('#fTit').textContent='Editar produto';scrollTo({top:0,behavior:'smooth'})}
-function del(id){const p=db.prods.find(x=>x.id==id);if(p&&confirm('Excluir o produto "'+p.ref+' ('+p.marca+')"? O histórico de vendas é mantido.')){db.prods=db.prods.filter(x=>x.id!=id);if($('#fp').pid.value==id)limpa();cart=cart.filter(c=>c.pid!=id);save();show($('section.on').id)}}
+function del(id){const p=db.prods.find(x=>x.id==id);if(p&&confirm('Excluir o produto "'+p.ref+' ('+p.marca+')"? O histórico de vendas é mantido e o produto vai para a Lixeira.')){lixoAdd('prod',p.ref+' ('+p.marca+')',p);db.prods=db.prods.filter(x=>x.id!=id);if($('#fp').pid.value==id)limpa();cart=cart.filter(c=>c.pid!=id);save();show($('section.on').id)}}
 
 /* vendas */
 let cart=[];
@@ -561,7 +563,9 @@ const cartTotal=()=>r2(cart.reduce((a,c)=>a+c.qtd*db.prods.find(p=>p.id==c.pid).
 const descVal=()=>{const pc=$('#dTipo').value=='p',v=Math.max(0,pc?(parseFloat(String($('#dVal').value).replace(',','.'))||0):mv($('#dVal'))),sub=cartTotal();return r2(Math.min(sub,pc?sub*Math.min(v,100)/100:v))};
 $('#dTipo').onchange=()=>{const e=$('#dVal');e.value='';e.inputMode=$('#dTipo').value=='p'?'decimal':'numeric';e.placeholder=$('#dTipo').value=='p'?'0':'0,00';rCart()};
 $('#cancV').onclick=()=>{if(!cart.length&&!$('#cNome').value&&!$('#cTel').value&&!$('#dVal').value)return;if(confirm('Cancelar esta venda? Os produtos saem da venda e nada é cobrado.')){cart=[];$('#cNome').value=$('#cTel').value=$('#dVal').value='';rCart()}};
-function rCart(){
+function cNomesLista(){try{const d=$('#cNomes');if(d)d.innerHTML=FP.clientes().map(c=>`<option value="${esc(c.nome)}">`).join('')}catch(e){}}
+$('#cNome').addEventListener('input',e=>{const v=e.target.value.trim().toLowerCase(),c=FP.clientes().find(x=>String(x.nome).trim().toLowerCase()==v);if(c&&!$('#cTel').value)$('#cTel').value=FP.fmtTel(c.telefone)});
+function rCart(){cNomesLista();
  $('#cart').innerHTML=cart.map(c=>{const p=db.prods.find(x=>x.id==c.pid);return `<div class="cl"><div class="cl-p">${img(p)}<div>${esc(p.ref)}<small style="display:block;color:var(--mut)">${esc(p.marca)} · ${R(p.venda)}</small></div></div><div class="q"><button onclick="chg('${p.id}',-1)" aria-label="Diminuir">−</button><b>${c.qtd}</b><button onclick="chg('${p.id}',1)" aria-label="Aumentar">+</button></div></div>`}).join('')||'<div class="vazio">Toque em um produto para adicionar.</div>';
  const sub=cartTotal(),dd=descVal();$('#sumv').innerHTML=dd?`<div class="cl"><span>Subtotal</span><span>${R(sub)}</span></div><div class="cl"><span>Desconto</span><span>− ${R(dd)}</span></div>`:'';$('#total').textContent=R(r2(sub-dd));$('#parcW').hidden=$('input[name=pg]:checked').value!='cre';const isF=$('input[name=pg]:checked').value=='fia';$('#fiW').hidden=!isF;$('#cNome').parentElement.hidden=$('#cTel').parentElement.hidden=isF;if(isF)fiadoSel();syncPc()}
 function syncPc(){$$('#pg .pc').forEach(b=>{const c=cart.find(x=>x.pid==b.dataset.id);b.classList.toggle('sel',!!c);b.querySelector('.pq').textContent=c?c.qtd:''})}
@@ -583,19 +587,19 @@ const dLong=ts=>{const x=new Date(ts);return DSEM[x.getDay()]+' '+x.getDate()+' 
 const W=32,LN='─'.repeat(W),money=n=>R(n).replace(/\u00a0/g,' ');
 const ctr=t=>' '.repeat(Math.max(0,(W-t.length)>>1))+t;
 const lr=(a,b)=>{a=a.slice(0,Math.max(1,W-b.length-1));return a+' '.repeat(Math.max(1,W-a.length-b.length))+b};
-const reciboTxt=s=>[ctr((s.loja||loja()).toUpperCase().slice(0,W)),...((s.slg!==undefined?s.slg:db.cfg.slogan)?[ctr((s.slg!==undefined?s.slg:db.cfg.slogan).slice(0,W))]:[]),ctr('COMPROVANTE DE VENDA'),...(s.canc?[ctr('** VENDA CANCELADA **')]:[]),ctr('(sem valor fiscal)'),LN,
+const reciboTxt=s=>[ctr((s.loja||loja()).toUpperCase().slice(0,W)),...((s.slg!==undefined?s.slg:db.cfg.slogan)?[ctr((s.slg!==undefined?s.slg:db.cfg.slogan).slice(0,W))]:[]),ctr('PEDIDO DE VENDA'),...(s.canc?[ctr('** VENDA CANCELADA **')]:[]),ctr('(sem valor fiscal)'),LN,
  'Compra nº '+s.id,dt(s.ts),...(s.cliente?['Cliente: '+s.cliente.slice(0,W-9)]:[]),LN,
  ...s.items.flatMap(i=>[(i.ref+' ('+i.marca+')').slice(0,W),lr('  '+i.qtd+' x '+money(i.preco),money(i.qtd*i.preco))]),LN,
  ...(s.desc?[lr('Subtotal',money(s.sub)),lr('Desconto','-'+money(s.desc))]:[]),lr('TOTAL',money(s.total)),LN,
  lr('Pagamento',PAY[s.pay]),...(s.pay=='cre'?[lr('Parcelas',s.parc+'x de '+money(s.total/s.parc))]:[]),LN,
- ctr('Obrigado pela preferência!'),ctr('Volte sempre!')].join('\n');
-const dtExt=ts=>{const x=new Date(ts),p=n=>String(n).padStart(2,'0');return x.getDate()+' de '+MESX[x.getMonth()].replace(/^./,c=>c.toUpperCase())+' de '+x.getFullYear()+' às '+p(x.getHours())+':'+p(x.getMinutes())},
- recInfo=s=>{const q=s.items.reduce((a,i)=>a+i.qtd,0),n=s.items.length,pc=s.desc&&s.sub?Math.round(s.desc/s.sub*100):0;return {q,n,pc,txtI:n+(n==1?' item':' itens')+' (Qtd.: '+q+')',dsc:s.desc?'Desconto: '+(pc?'('+pc+'%) ':'')+money(s.desc):'',pg:PAY[s.pay]+(s.pay=='cre'&&s.parc>1?' em '+s.parc+'x de '+money(s.total/s.parc):': '+money(s.total)),lj:s.loja||loja(),sg:s.slg!==undefined?s.slg:db.cfg.slogan}};
+ ...(igFmt(db.cfg.insta)?[ctr('Instagram: '+igFmt(db.cfg.insta))]:[]),ctr('Obrigado pela preferência!'),ctr('Volte sempre!')].join('\n');
+const igFmt=v=>{v=String(v||'').trim().replace(/^https?:\/\/(www\.)?instagram\.com\//i,'').replace(/[\/?#].*$/,'').replace(/^@+/,'').replace(/\s+/g,'');return v?'@'+v:''},
+ dtExt=ts=>{const x=new Date(ts),p=n=>String(n).padStart(2,'0');return x.getDate()+' de '+MESX[x.getMonth()].replace(/^./,c=>c.toUpperCase())+' de '+x.getFullYear()+' às '+p(x.getHours())+':'+p(x.getMinutes())},
+ recInfo=s=>{const q=s.items.reduce((a,i)=>a+i.qtd,0),n=s.items.length,pc=s.desc&&s.sub?Math.round(s.desc/s.sub*100):0;return {q,n,pc,txtI:n+(n==1?' item':' itens')+' (Qtd.: '+q+')',dsc:s.desc?'Desconto: '+(pc?'('+pc+'%) ':'')+money(s.desc):'',pg:PAY[s.pay]+(s.pay=='cre'&&s.parc>1?' em '+s.parc+'x de '+money(s.total/s.parc):': '+money(s.total)),lj:s.loja||loja(),sg:s.slg!==undefined?s.slg:db.cfg.slogan,ig:igFmt(db.cfg.insta)}};
 function reciboHtml(s){const I=recInfo(s),lg=db.cfg.logo;
- return `<div class="cp-b"><div class="cp-top">${lg?`<img class="cp-lg" src="${lg}" alt="">`:`<div class="cp-lj">${esc(I.lj)}</div>`}<div class="cp-rc">RECIBO<br>#${s.id}</div></div>${s.canc?'<div class="cp-x">VENDA CANCELADA</div>':''}`
- +(s.cliente?`<div class="cp-cl">${esc(s.cliente)}</div>${s.tel?`<div class="cp-cm">${esc(s.tel)}</div>`:''}`:'')
- +`<div class="cp-q">${I.txtI}</div><div class="cp-hr"></div>`
- +s.items.map(i=>`<div class="cp-it"><span><em>${i.qtd}x</em> <b>${esc(i.ref)}</b> <em>(${esc(i.marca)})</em></span><span>${money(i.qtd*i.preco)}</span></div>`).join('')
+ return `<div class="cp-h"><div class="cp-top">${lg?`<img class="cp-lg" src="${lg}" alt="">`:`<div class="cp-lj">${esc(I.lj)}</div>`}<div class="cp-rc">PEDIDO DE VENDA<b>#${s.id}</b><span class="cp-cr"><small>Cliente</small>${s.cliente?esc(s.cliente):'Não informado'}</span></div></div>${I.ig?`<div class="cp-cl"><small>Instagram</small>${esc(I.ig)}</div>`:''}</div>`
+ +`<div class="cp-b">${s.canc?'<div class="cp-x">VENDA CANCELADA</div>':''}<div class="cp-q" style="margin-top:14px">${I.txtI}</div><div class="cp-hr"></div>`
+ +s.items.map(i=>`<div class="cp-it"><span><em>${i.qtd}x</em> <b>${esc(i.ref)}</b> <em>(${esc(i.marca)})</em><span class="cp-un">Valor unitário: ${money(i.preco)}</span></span><span>${money(i.qtd*i.preco)}</span></div>`).join('')
  +`<div class="cp-tt">${s.desc?`<div>Subtotal: ${money(s.sub)}</div><div class="cp-neg">${I.dsc}</div>`:''}<div class="cp-tot">Total: ${money(s.total)}</div><div class="cp-mut">${esc(I.pg)}</div></div></div>`
  +`<div class="cp-ft"><b>${esc(I.lj)}</b>${I.sg?`<i>${esc(I.sg)}</i>`:''}<small>${dtExt(s.ts)}</small></div>`}
 let recS=null;
@@ -609,15 +613,18 @@ function reciboCanvas(s,lgI){
  const line=(t,f,h,col,al)=>wrap(t,f,iw).forEach(l=>ops.push({h,d:(x,y)=>{x.font=f;x.fillStyle=col;x.textBaseline='middle';x.textAlign=al;x.fillText(l,al=='center'?Wd/2:al=='right'?Wd-P:P,y+h/2)}}));
  const bar=()=>ops.push({h:3,d:(x,y)=>{x.fillStyle=TX;x.fillRect(0,y,Wd,3)}});
  const bar2=()=>ops.push({h:3,d:(x,y)=>{x.fillStyle=TX;x.fillRect(P,y,iw,3)}});
- gap(20);
- const th=lgI?Math.min(70,Math.round(Math.min(Wd*.46,lgI.width)/lgI.width*lgI.height)):56;
- ops.push({h:Math.max(th,56),d:(x,y)=>{if(lgI){const w=th/lgI.height*lgI.width;x.drawImage(lgI,P,y,Math.min(w,Wd*.46),th)}else{x.font='800 15px '+F;x.fillStyle=INK;x.textAlign='left';x.textBaseline='top';wrap(I.lj.toUpperCase(),x.font,Wd*.46).slice(0,3).forEach((l,k)=>x.fillText(l,P,y+k*19))}
-  x.font='800 24px '+F;x.fillStyle=INK;x.textAlign='right';x.textBaseline='top';x.fillText('RECIBO',Wd-P,y+2);x.fillText('#'+s.id,Wd-P,y+30)}});
+ const th=lgI?Math.min(70,Math.round(Math.min(Wd*.46,lgI.width)/lgI.width*lgI.height)):56,hh=Math.max(th,92),igh=I.ig?54:0,HT=20+hh+igh+14;
+ ops.push({h:HT,d:(x,y)=>{x.fillStyle='#f3f7f9';x.fillRect(0,y,Wd,HT);x.fillStyle='#e1e8ec';x.fillRect(0,y+HT-1,Wd,1);y+=20;
+  if(lgI){const w=th/lgI.height*lgI.width;x.drawImage(lgI,P,y,Math.min(w,Wd*.46),th)}else{x.font='800 15px '+F;x.fillStyle=INK;x.textAlign='left';x.textBaseline='top';wrap(I.lj.toUpperCase(),x.font,Wd*.46).slice(0,3).forEach((l,k)=>x.fillText(l,P,y+k*19))}
+  x.textAlign='right';x.textBaseline='top';x.font='800 16px '+F;x.fillStyle=INK;x.fillText('PEDIDO DE VENDA',Wd-P,y+2);x.font='800 24px '+F;x.fillText('#'+s.id,Wd-P,y+22);
+  x.font='400 11px '+F;x.fillStyle=MUT;x.fillText('CLIENTE',Wd-P,y+56);
+  x.font='700 15px '+F;x.fillStyle=INK;let t=s.cliente||'Não informado';while(t.length>1&&x.measureText(t).width>Wd*.62)t=t.slice(0,-1);x.fillText(t,Wd-P,y+70);
+  if(I.ig){const yy=y+hh+14;x.textAlign='left';x.font='400 12px '+F;x.fillStyle=MUT;x.fillText('INSTAGRAM',P,yy);x.font='800 17px '+F;x.fillStyle=INK;x.fillText(I.ig,P,yy+17)}}});
  if(s.canc){gap(10);ops.push({h:30,d:(x,y)=>{x.strokeStyle='#b3261e';x.lineWidth=2;x.strokeRect(P+30,y+1,iw-60,28);x.font='800 16px '+F;x.fillStyle='#b3261e';x.textAlign='center';x.textBaseline='middle';x.fillText('VENDA CANCELADA',Wd/2,y+15)}})}
- if(s.cliente){gap(16);line(s.cliente,'700 17px '+F,26,INK,'left');if(s.tel)line(s.tel,'400 14px '+F,20,MUT,'left')}
  gap(16);line(I.txtI,'700 15px '+F,22,INK,'left');gap(8);bar2();
- s.items.forEach(i=>{const nm=i.qtd+'x '+i.ref+' ('+i.marca+')',v=money(i.qtd*i.preco),f='400 15px '+F;mc.font=f;const mw=iw-mc.measureText(v).width-12,ls=wrap(nm,f,mw),h=Math.max(46,ls.length*21+24);
-  ops.push({h,d:(x,y)=>{x.font=f;x.textBaseline='middle';x.textAlign='right';x.fillStyle=INK;x.fillText(v,Wd-P,y+h/2);x.textAlign='left';ls.forEach((l,k)=>{const yy=y+h/2+(k-(ls.length-1)/2)*21;let q=0;if(k==0){const m=l.match(/^(\d+x )(.*)$/);if(m){x.fillStyle=MUT;x.fillText(m[1],P,yy);q=x.measureText(m[1]).width;x.fillStyle=INK;x.fillText(m[2],P+q,yy);return}}x.fillStyle=INK;x.fillText(l,P,yy)});x.fillStyle='#eceff3';x.fillRect(P,y+h-1,iw,1)}})});
+ s.items.forEach(i=>{const nm=i.qtd+'x '+i.ref+' ('+i.marca+')',v=money(i.qtd*i.preco),f='400 15px '+F;mc.font=f;const mw=iw-mc.measureText(v).width-12,ls=wrap(nm,f,mw),h=ls.length*21+20+18;
+  ops.push({h,d:(x,y)=>{x.font=f;x.textBaseline='middle';x.textAlign='right';x.fillStyle=INK;x.fillText(v,Wd-P,y+10+10.5);x.textAlign='left';ls.forEach((l,k)=>{const yy=y+10+10.5+k*21;if(k==0){const m=l.match(/^(\d+x )(.*)$/);if(m){x.fillStyle=MUT;x.fillText(m[1],P,yy);const q=x.measureText(m[1]).width;x.fillStyle=INK;x.fillText(m[2],P+q,yy);return}}x.fillStyle=INK;x.fillText(l,P,yy)});
+   x.font='400 12px '+F;x.fillStyle='#2563eb';x.fillText('Valor unitário: '+money(i.preco),P,y+10+ls.length*21+8);x.fillStyle='#eceff3';x.fillRect(P,y+h-1,iw,1)}})});
  gap(14);
  if(s.desc){line('Subtotal: '+money(s.sub),'400 16px '+F,30,TX,'right');line(I.dsc,'400 16px '+F,30,'#d00000','right')}
  line('Total: '+money(s.total),'800 22px '+F,36,INK,'right');line(I.pg,'400 14px '+F,24,MUT,'right');gap(20);
@@ -626,6 +633,36 @@ function reciboCanvas(s,lgI){
  const x=c.getContext('2d');x.scale(SC,SC);x.fillStyle='#fff';x.fillRect(0,0,Wd+2*M,H+2*M);x.translate(M,M);
  let y=0;ops.forEach(o=>{o.d(x,y);y+=o.h});
  return c}
+const FPCV=1;
+function fiadoCanvas(d,lgI){
+ const SC=2,Wd=360,P=20,iw=Wd-2*P,F='Inter,"Segoe UI",system-ui,Roboto,"Helvetica Neue",Arial,sans-serif',ops=[],mc=document.createElement('canvas').getContext('2d'),INK='#111',MUT='#7a8494',TX='#3f4756',lj=loja(),sg=db.cfg.slogan,ig=igFmt(db.cfg.insta);
+ const wrap=(t,f,mw)=>{mc.font=f;const o=[];let l='';String(t).split(' ').forEach(w=>{const n=l?l+' '+w:w;if(mc.measureText(n).width<=mw||!l)l=n;else{o.push(l);l=w}});if(l)o.push(l);return o};
+ const gap=h=>ops.push({h,d:()=>{}});
+ const line=(t,f,h,col,al)=>wrap(t,f,iw).forEach(l=>ops.push({h,d:(x,y)=>{x.font=f;x.fillStyle=col;x.textBaseline='middle';x.textAlign=al;x.fillText(l,al=='center'?Wd/2:al=='right'?Wd-P:P,y+h/2)}}));
+ const bar=()=>ops.push({h:3,d:(x,y)=>{x.fillStyle=TX;x.fillRect(0,y,Wd,3)}}),bar2=()=>ops.push({h:3,d:(x,y)=>{x.fillStyle=TX;x.fillRect(P,y,iw,3)}});
+ const th=lgI?Math.min(70,Math.round(Math.min(Wd*.46,lgI.width)/lgI.width*lgI.height)):56,hh=Math.max(th,92),igh=ig?54:0,HT=20+hh+igh+14;
+ ops.push({h:HT,d:(x,y)=>{x.fillStyle='#f3f7f9';x.fillRect(0,y,Wd,HT);x.fillStyle='#e1e8ec';x.fillRect(0,y+HT-1,Wd,1);y+=20;
+  if(lgI){const w=th/lgI.height*lgI.width;x.drawImage(lgI,P,y,Math.min(w,Wd*.46),th)}else{x.font='800 15px '+F;x.fillStyle=INK;x.textAlign='left';x.textBaseline='top';wrap(lj.toUpperCase(),x.font,Wd*.46).slice(0,3).forEach((l,k)=>x.fillText(l,P,y+k*19))}
+  x.textAlign='right';x.textBaseline='top';x.font='800 16px '+F;x.fillStyle=INK;x.fillText('COMPROVANTE DE',Wd-P,y+2);x.fillText('PAGAMENTO',Wd-P,y+20);
+  x.font='400 11px '+F;x.fillStyle=MUT;x.fillText('CLIENTE',Wd-P,y+48);
+  x.font='700 15px '+F;x.fillStyle=INK;let t=d.cliente||'Não informado';while(t.length>1&&x.measureText(t).width>Wd*.62)t=t.slice(0,-1);x.fillText(t,Wd-P,y+62);
+  if(ig){const yy=y+hh+14;x.textAlign='left';x.font='400 12px '+F;x.fillStyle=MUT;x.fillText('INSTAGRAM',P,yy);x.font='800 17px '+F;x.fillStyle=INK;x.fillText(ig,P,yy+17)}}});
+ if(d.ate){gap(10);line('Posição até o pagamento de '+d.ate,'400 13px '+F,20,MUT,'left')}
+ gap(16);line('COMPRAS ('+d.compras.length+')','700 15px '+F,22,INK,'left');gap(8);bar2();
+ if(!d.compras.length)line('Nenhuma compra registrada.','400 14px '+F,34,MUT,'left');
+ d.compras.forEach(c=>{const sub=wrap(c.itens,'400 12px '+F,iw),h=10+22+sub.length*17+10+(c.itens?0:-17*0);
+  ops.push({h,d:(x,y)=>{x.textBaseline='middle';x.textAlign='left';x.font='400 15px '+F;x.fillStyle=MUT;x.fillText(c.data,P,y+21);const w=x.measureText(c.data+' ').width;x.font='700 15px '+F;x.fillStyle=INK;x.fillText(c.valor,P+w,y+21);
+   if(c.quitada){x.textAlign='right';x.font='700 14px '+F;x.fillStyle='#1a7f37';x.fillText('✔ PAGA',Wd-P,y+21)}
+   x.textAlign='left';x.font='400 12px '+F;x.fillStyle=MUT;if(c.itens)sub.forEach((l,k)=>x.fillText(l,P,y+40+k*17));x.fillStyle='#eceff3';x.fillRect(P,y+h-1,iw,1)}})});
+ gap(16);line('PAGAMENTOS ('+d.pagos.length+')','700 15px '+F,22,INK,'left');gap(8);bar2();
+ if(!d.pagos.length)line('Nenhum pagamento registrado.','400 14px '+F,34,MUT,'left');
+ d.pagos.forEach(p=>ops.push({h:44,d:(x,y)=>{x.textBaseline='middle';x.font='700 15px '+F;x.fillStyle=INK;x.textAlign='left';x.fillText(p.data,P,y+22);x.font='400 15px '+F;x.textAlign='right';x.fillText(p.valor,Wd-P,y+22);x.fillStyle='#eceff3';x.fillRect(P,y+43,iw,1)}}));
+ gap(14);line('Total comprado: '+d.totC,'400 16px '+F,30,TX,'right');line('Total já pago: '+d.totP,'400 16px '+F,30,TX,'right');line('Restante: '+d.rest,'800 22px '+F,38,INK,'right');
+ if(d.pix)line('Chave Pix: '+d.pix,'400 14px '+F,26,MUT,'right');gap(20);
+ bar();gap(14);line(lj,'700 16px '+F,24,INK,'center');if(sg)line(sg,'italic 400 14px '+F,21,TX,'center');line('Emitido em '+dtExt(Date.now()),'400 14px '+F,22,MUT,'center');gap(20);
+ const H=ops.reduce((a,o)=>a+o.h,0),M=14,c=document.createElement('canvas');c.width=(Wd+2*M)*SC;c.height=(H+2*M)*SC;
+ const x=c.getContext('2d');x.scale(SC,SC);x.fillStyle='#fff';x.fillRect(0,0,Wd+2*M,H+2*M);x.translate(M,M);
+ let y=0;ops.forEach(o=>{o.d(x,y);y+=o.h});return c}
 const logoCarrega=()=>new Promise(r=>{const l=db.cfg.logo;if(!l)return r(null);const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=l});
 $('#recSh').onclick=()=>{if(!recS)return;try{logoCarrega().then(li=>reciboCanvas(recS,li).toBlob(b=>{if(!b)return alert('Não foi possível gerar a imagem do comprovante.');compartilhar(new File([b],'comprovante-compra-'+recS.id+'.png',{type:'image/png'}),'Comprovante de venda',false)},'image/png'))}catch(e){alert('Não foi possível gerar a imagem do comprovante.')}};
 
@@ -704,16 +741,45 @@ function rEstCard(){const P=db.prods,n=P.length,pc=P.reduce((a,p)=>a+p.qtd,0),cu
 function vendaLiq(s){const g=s.items.map(i=>i.qtd*i.preco);if(!(s.desc>0))return g;
  const T=r2(s.total!==undefined?s.total:s.sub-s.desc),G=g.reduce((a,b)=>a+b,0);if(!(G>0))return g;
  const o=g.map(x=>r2(x*T/G));if(o.length>1){o[o.length-1]=r2(T-o.slice(0,-1).reduce((a,b)=>a+b,0))}else o[0]=T;return o}
+
+/* lixeira */
+const LX=()=>db.lixo=db.lixo||[],LXN={prod:'Produto',venda:'Venda',entrada:'Lançamento de estoque',fmov:'Fiado · compra/pagamento',cliente:'Cliente do Fiado',dono:'Proprietário',ano:'Ano do histórico de lucros'};
+function lixoAdd(tipo,rot,dado){const L=LX();L.unshift({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),tipo,ts:Date.now(),rot,dado:JSON.parse(JSON.stringify(dado))});if(L.length>100)L.length=100}
+const LXR={
+ prod(d){if(db.prods.some(p=>p.id==d.id))return 'Já existe um produto com este código.';db.prods.push(d)},
+ venda(d){const v=d.v;if(db.sales.some(x=>kSx(x)==kSx(v)))return 'Esta venda já está no sistema.';
+  if(db.sales.some(x=>x.id==v.id)){const n=db.sales.reduce((a,x)=>Math.max(a,+x.id||0),0)+1;(d.fi||[]).forEach(m=>{if(m.saleId==v.id)m.saleId=n});v.id=n}
+  db.cfg.exc=(db.cfg.exc||[]).filter(k=>k!='S|'+kSx(v));
+  if(!v.canc)v.items.forEach(i=>{const p=db.prods.find(x=>x.id==i.pid);if(p)p.qtd=Math.max(0,p.qtd-i.qtd)});
+  db.sales.push(v);db.sales.sort((a,b)=>a.ts-b.ts);
+  if(d.fi&&d.fi.length&&!FP.volta(d.fi))return 'ok|O cliente do Fiado desta venda não existe mais; recupere o cliente primeiro para voltar o lançamento do fiado.'},
+ entrada(d){const e=d.e;if(db.entradas.some(x=>kEx(x)==kEx(e)))return 'Este lançamento já está no sistema.';
+  db.cfg.exc=(db.cfg.exc||[]).filter(k=>k!='E|'+kEx(e));const p=db.prods.find(x=>x.id==e.pid);if(p)p.qtd+=e.qtd;db.entradas.push(e);db.entradas.sort((a,b)=>a.ts-b.ts)},
+ fmov(d){if(!FP.volta(d.movs))return 'Não foi possível: o cliente do Fiado não existe mais. Recupere o cliente primeiro.'},
+ cliente(d){FP.voltaCli(d.c,d.movs)},
+ dono(d){db.cfg.donos.push(d)},
+ ano(d){const y=d.y;db.cfg.lucroOcultos=(db.cfg.lucroOcultos||[]).filter(a=>a!=y);if(d.anos){db.cfg.lucroAnos=db.cfg.lucroAnos||[];if(!db.cfg.lucroAnos.includes(y))db.cfg.lucroAnos.push(y)}db.cfg.lucroManual=Object.assign(db.cfg.lucroManual||{},d.manual||{})}
+};
+function rLixo(){const L=LX(),f=ts=>dtLong(ts);
+ $('#lixoLista').innerHTML=L.map(x=>`<div class="cl lx"><div><b>${esc(x.rot)}</b><small style="display:block;color:var(--mut)">${LXN[x.tipo]||x.tipo} · excluído em ${f(x.ts)}</small></div><div class="ac"><button class="b s sm" data-lr="${x.id}">Recuperar</button><button class="b d sm" data-lx="${x.id}">Apagar</button></div></div>`).join('')||'<div class="vazio">A lixeira está vazia.</div>';
+ $('#lixoVazio').hidden=!L.length}
+$('#lixo').addEventListener('click',e=>{const r=e.target.closest('[data-lr]'),x=e.target.closest('[data-lx]'),L=LX();
+ if(r){const i=L.findIndex(y=>y.id==r.dataset.lr);if(i<0)return;const it=L[i],m=LXR[it.tipo](JSON.parse(JSON.stringify(it.dado)));
+  if(m&&m.slice(0,3)!='ok|')return alert(m);L.splice(i,1);save();rLixo();alert('Recuperado e adicionado de volta ao sistema.'+(m?'\n\n'+m.slice(3):''));return}
+ if(x){const it=L.find(y=>y.id==x.dataset.lx);if(it&&confirm('Apagar "'+it.rot+'" para sempre? Não dá para desfazer.')){db.lixo=L.filter(y=>y!==it);save();rLixo()}}
+ if(e.target.closest('#lixoVazio')&&confirm('Esvaziar a lixeira? Tudo o que está nela será apagado para sempre.')){db.lixo=[];save();rLixo()}});
+function delDono(i){const o=db.cfg.donos[i];if(!o||!confirm('Remover o proprietário "'+o.nome+'"? Ele vai para a Lixeira.'))return;lixoAdd('dono',o.nome+' · '+o.tel,o);db.cfg.donos.splice(i,1);save();rCfg()}
 const rAll=()=>show(window.aba||'hist');
 const kSx=s=>s.ts+'|'+s.total,kEx=e=>e.ts+'|'+e.pid+'|'+e.qtd;
 function exclVenda(id){const v=db.sales.find(x=>x.id==id);if(!v)return;
- if(!confirm('Excluir a venda nº '+id+' ('+R(v.total)+')? Ela some do histórico e dos totais'+(v.canc?'.':', e os produtos voltam para o estoque.')))return;
+ if(!confirm('Excluir a venda nº '+id+' ('+R(v.total)+')? Ela some do histórico e dos totais'+(v.canc?'':', os produtos voltam para o estoque')+' e vai para a Lixeira.'))return;
  if(!v.canc)v.items.forEach(i=>{const p=db.prods.find(x=>x.id==i.pid);if(p)p.qtd+=i.qtd});
+ lixoAdd('venda','Venda nº '+id+' · '+R(v.total)+(v.cliente?' · '+v.cliente:''),{v,fi:v.fid?FP.movsDe(v.fid):[]});
  if(v.fid)FP.removeCompra(v.fid);
  db.cfg.exc=db.cfg.exc||[];db.cfg.exc.push('S|'+kSx(v));db.sales=db.sales.filter(x=>x!==v);save();rAll()}
 function exclEnt(k){const e=db.entradas.find(x=>kEx(x)==k);if(!e)return;
- if(!confirm('Excluir este lançamento ('+(e.tipo||'Entrada de mercadoria')+', '+e.qtd+' peça'+(e.qtd==1?'':'s')+')? Ele some do histórico e dos totais, e o estoque do produto diminui '+e.qtd+'.'))return;
- const p=db.prods.find(x=>x.id==e.pid);if(p)p.qtd=Math.max(0,p.qtd-e.qtd);
+ if(!confirm('Excluir este lançamento ('+(e.tipo||'Entrada de mercadoria')+', '+e.qtd+' peça'+(e.qtd==1?'':'s')+')? Ele some do histórico e dos totais, e o estoque do produto diminui '+e.qtd+'. Ele vai para a Lixeira.'))return;
+ const p=db.prods.find(x=>x.id==e.pid);lixoAdd('entrada',(e.tipo||'Entrada de mercadoria')+' · '+e.qtd+' peça'+(e.qtd==1?'':'s')+(p?' · '+p.ref:''),{e});if(p)p.qtd=Math.max(0,p.qtd-e.qtd);
  db.cfg.exc=db.cfg.exc||[];db.cfg.exc.push('E|'+kEx(e));db.entradas=db.entradas.filter(x=>x!==e);save();rAll()}
 function movs(){const L=[];
  db.entradas.forEach(e=>L.push({ts:e.ts,pid:e.pid,ref:e.ref,marca:e.marca,q:e.qtd,t:e.tipo||'Entrada de mercadoria',c:!e.tipo?'compra':e.tipo.startsWith('Ajuste')?'ajuste':'cadastro',v:e.qtd*(e.custo||0),ek:kEx(e)}));
@@ -1401,15 +1467,36 @@ const Core = (function (root) {
     const t = montar(true);
     return t.length > 3000 ? montar(false) : t; // histórico muito longo: resume as compras, mantém TODOS os pagamentos
   }
+  function dadosComp(id, ateId) {
+    const c = cli(id), cs = ciclos(FD().movs, id);
+    let ext = (ateId ? cs.find(cy => cy.some(m => m.id === ateId)) : cs[cs.length - 1]) || [], ate = null;
+    if (ateId) { const k = ext.findIndex(m => m.id === ateId); if (k >= 0) { ate = ext[k]; ext = ext.slice(0, k + 1); } }
+    const compras = situacaoCompras(ext, id), pagos = ext.filter(m => m.tipo === 'pagamento');
+    const restante = ext.length ? Math.max(0, ext[ext.length - 1].saldoApos) : 0;
+    return {
+      cliente: c.nome, ate: ate ? fdata(ate.data) : '', totC: brl(somar(compras)), totP: brl(somar(pagos)), rest: brl(restante), pix: FD().config.pix || '',
+      compras: compras.map(m => ({ data: fdata(m.data), valor: brl(m.valor), quitada: !!m.quitada, itens: m.itens ? m.itens.map(i => fmtQtd(i.qtd) + 'x ' + i.nome).join(' · ') : (m.desc || '') })),
+      pagos: pagos.map(m => ({ data: fdata(m.data), valor: brl(m.valor) }))
+    };
+  }
+  let ultCompImg = null;
   function abrirComprovante(id, ateId) {
     const c = cli(id), txt = textoComprovante(id, ateId);
     abrir('Comprovante — ' + c.nome, `
-      <textarea id="txtOut" rows="14" readonly style="font-family:monospace;font-size:1.05rem;line-height:1.45">${esc(txt)}</textarea>
+      <div style="text-align:center;margin-bottom:10px"><img id="cmpImg" alt="Comprovante de pagamento" style="width:100%;max-width:390px;border-radius:8px;box-shadow:0 0 0 1px rgba(0,0,0,.15);background:#fff;min-height:120px"></div>
       <a class="btn green block" style="text-align:center;text-decoration:none;line-height:1.9"${ANDROID ? '' : ' target="_blank" rel="noopener"'}
-        href="${zapUrl(c.telefone, txt)}">💬 Enviar pelo WhatsApp${c.telefone ? '' : ' (escolher contato)'}</a>
-      <div class="row" style="margin-top:8px"><button class="btn" data-act="copiarTxt">📋 Copiar</button>
-        <button class="btn" data-act="imprimirTxt">🖨 Imprimir</button></div>
+        href="${zapUrl(c.telefone, txt)}">Enviar comprovante no WhatsApp${c.telefone ? '' : ' (escolher contato)'}</a>
+      <div class="row" style="margin-top:8px"><button class="btn" data-act="compartilharComp" aria-label="Compartilhar comprovante" title="Compartilhar comprovante" style="flex:0 0 60px;min-width:60px;max-width:60px;padding-left:0;padding-right:0;background:#0a7ea4;color:#fff;border-color:#0a7ea4;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></button>
+        <button class="btn" data-act="imprimirTxt">Imprimir comprovante</button></div>
+      <details style="margin:10px 0"><summary style="cursor:pointer;padding:6px 0">Ver texto do comprovante</summary>
+      <textarea id="txtOut" rows="14" readonly style="font-family:monospace;font-size:1.05rem;line-height:1.45">${esc(txt)}</textarea>
+      <button class="btn block" data-act="copiarTxt" style="margin-top:8px">📋 Copiar texto</button></details>
       <button class="btn ghost block" data-act="voltar" data-id="${id}">Voltar ao cliente</button>`);
+    ultCompImg = null;
+    logoCarrega().then(li => {
+      const cv = fiadoCanvas(dadosComp(id, ateId), li), im = $('#cmpImg'); if (im) im.src = cv.toDataURL('image/png');
+      cv.toBlob(b => { if (b) ultCompImg = new File([b], 'comprovante-pagamentos-' + String(c.nome).replace(/\s+/g, '-').toLowerCase() + '.png', { type: 'image/png' }); }, 'image/png');
+    });
   }
   function imprimir(html) {
     const p = document.getElementById('fpPrint'); p.innerHTML = html; document.body.classList.add('fpp');
@@ -1700,6 +1787,7 @@ const Core = (function (root) {
     filtro(d) { filtroCli = d.f; render(); },
     relatorio() { formRelatorio(); },
     baixarPDF() { if (ultimoPDF) baixar(ultimoPDF.nome, ultimoPDF.pdf, 'application/pdf'); },
+    compartilharComp() { if (!ultCompImg) return toast('Aguarde a imagem carregar'); compartilhar(ultCompImg, 'Comprovante de pagamentos', false); },
     compartilharPDF() {
       if (!ultimoPDF) return;
       const arq = new File([ultimoPDF.pdf], ultimoPDF.nome, { type: 'application/pdf' });
@@ -1721,13 +1809,16 @@ const Core = (function (root) {
       if (m.saleId || m.tipo === 'compra' && m.vendaId) return toast('Esta compra veio de uma venda. Para desfazer, cancele a venda em “Vendas de hoje”.');
       const q = m.tipo === 'pagamento' ? `Estornar o pagamento de ${brl(m.valor)}?` : `Excluir a compra de ${brl(m.valor)}?`;
       if (!confirm(q)) return;
-      FD().movs = FD().movs.filter(x => x.id !== d.id && x.compraId !== d.id); salvar(); toast('Removido'); voltar(m.clienteId);
+      const rem = FD().movs.filter(x => x.id === d.id || x.compraId === d.id);
+      lixoAdd('fmov', (m.tipo === 'pagamento' ? 'Pagamento ' : 'Compra ') + brl(m.valor) + ' · ' + ((cli(m.clienteId) || {}).nome || 'cliente'), { movs: rem });
+      FD().movs = FD().movs.filter(x => x.id !== d.id && x.compraId !== d.id); salvar(); toast('Removido (está na Lixeira)'); voltar(m.clienteId);
     },
     delCliente(d) {
       const c = cli(d.id), a = conta(d.id);
       if (!confirm(`Excluir ${c.nome} e todo o histórico?` + (a.saldo > 0 ? `\nATENÇÃO: ele ainda deve ${brl(a.saldo)}.` : ''))) return;
+      lixoAdd('cliente', c.nome, { c, movs: FD().movs.filter(x => x.clienteId === d.id) });
       FD().clientes = FD().clientes.filter(x => x.id !== d.id);
-      FD().movs = FD().movs.filter(x => x.clienteId !== d.id); salvar(); toast('Cliente excluído'); voltar();
+      FD().movs = FD().movs.filter(x => x.clienteId !== d.id); salvar(); toast('Cliente excluído (está na Lixeira)'); voltar();
     }
   };
   root.addEventListener('click', e => {
@@ -1789,7 +1880,10 @@ const Core = (function (root) {
   }
   function situ() { const o = {}; FD().clientes.forEach(c => situacaoCompras(FD().movs, c.id).forEach(m => { o[m.id] = m; })); return o; }
   function manuais() { return FD().movs.filter(m => m.tipo === 'compra' && (!m.saleId || !((typeof db !== 'undefined' && db.sales) || []).some(s => s.id == m.saleId))).map(m => ({ id: m.id, valor: m.valor, custo: m.custo || 0, data: m.data, ts: m.ts, nome: (cli(m.clienteId) || {}).nome || '', desc: m.desc })); }
-  return { manuais, render, cli, fmtTel, confereLimite, lancaCompra, removeCompra, addCli, situ, pagos, brl, hoje,
+  const movsDe = fid => FD().movs.filter(m => m.id === fid || m.compraId === fid);
+  const volta = ms => { const ok = ms.filter(m => cli(m.clienteId) && !FD().movs.some(x => x.id === m.id)); FD().movs.push(...ok); salvar(); return ok.length === ms.length; };
+  const voltaCli = (c, ms) => { if (!cli(c.id)) FD().clientes.push(c); FD().movs.push(...ms.filter(m => !FD().movs.some(x => x.id === m.id))); salvar(); };
+  return { movsDe, volta, voltaCli, manuais, render, cli, fmtTel, confereLimite, lancaCompra, removeCompra, addCli, situ, pagos, brl, hoje,
     receber: cid => formPagamento(cid), clientes: () => FD().clientes, saldo: id => conta(id).saldo, prazo,
     temFiado: () => FD().clientes.length > 0 || FD().movs.length > 0 };
 
@@ -1896,6 +1990,7 @@ function rLuc(){const v=lcNav[lcNav.length-1]||{t:'plan'};$('#lcView').innerHTML
 function lcExcluirAno(y){if(y==+dkey(Date.now()).slice(0,4))return alert('O ano atual não pode ser excluído da análise.');
  const m=db.cfg.lucroManual||{},n=Object.keys(m).filter(k=>k.startsWith(y+'-')).length;
  if(!confirm('Excluir '+y+' do histórico de análise?\n\nO ano sai da planilha e dos comparativos'+(n?' e os '+n+' valor(es) digitado(s) à mão nele são apagados':'')+'.\nAs vendas continuam guardadas no sistema (estoque, relatórios e Fiado não mudam).\nPara voltar, use "+ Adicionar ano".'))return;
+ lixoAdd('ano','Ano '+y+' (histórico de lucros)',{y,anos:(db.cfg.lucroAnos||[]).some(a=>+a==y),manual:Object.fromEntries(Object.keys(m).filter(k=>k.startsWith(y+'-')).map(k=>[k,m[k]]))});
  db.cfg.lucroOcultos=[...new Set([...(db.cfg.lucroOcultos||[]),y])];
  Object.keys(m).forEach(k=>{if(k.startsWith(y+'-'))delete m[k]});
  db.cfg.lucroAnos=(db.cfg.lucroAnos||[]).filter(a=>+a!=y);save();rLuc()}
@@ -1972,13 +2067,14 @@ $('#kVit').onclick=()=>{const L=catSel();if(!L.length)return alert('Marque ao me
 
 /* loja e proprietários */
 function rLogo(){const l=db.cfg.logo;$('#sdLogo').hidden=!l;if(l)$('#logoImg').src=l;$('#logoPv').innerHTML=l?`<img class="pv" style="width:auto;max-width:100%;height:90px" src="${l}" alt="">`:'';$('#logoDel').hidden=!l}
-$('#logoFile').onchange=$('#logoCam').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>{const k=Math.min(1,600/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(i,0,0,c.width,c.height);db.cfg.logo=c.toDataURL('image/jpeg',.82);save();rLogo()};i.src=r.result};r.readAsDataURL(f);e.target.value=''};
+$('#logoFile').onchange=$('#logoCam').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{padFoto(r.result,u=>{db.cfg.logo=u;save();rLogo()},800,400)};r.readAsDataURL(f);e.target.value=''};
 $('#logoDel').onclick=()=>{if(confirm('Remover a foto da loja?')){delete db.cfg.logo;save();rLogo()}};
 function rSlogan(){const e=$('#slogan');e.textContent=db.cfg.slogan||'Seu slogan aqui';e.style.opacity=db.cfg.slogan?1:.55}
+$('#insta').oninput=e=>{db.cfg.insta=e.target.value;save()};
 $('#slg').oninput=e=>{db.cfg.slogan=e.target.value;save();rSlogan()};
 $('#loja').oninput=e=>{db.cfg.loja=e.target.value;save();$('#lojaNome').textContent=e.target.value||'PURE CLEAN PRO'};
 $('#addDono').onclick=()=>{const n=$('#dNome').value.trim(),t=$('#dTel').value;if(!n||t.replace(/\D/g,'').length<10)return alert('Informe o nome e o WhatsApp com DDD.');db.cfg.donos.push({nome:n,tel:t});save();$('#dNome').value=$('#dTel').value='';rCfg()};
-function rCfg(){rFb();rInst();$('#loja').value=db.cfg.loja;$('#slg').value=db.cfg.slogan||'';$('#donos').innerHTML=db.cfg.donos.map((o,i)=>`<div class="cl"><div>${esc(o.nome)}<small style="display:block;color:var(--mut)">${esc(o.tel)}</small></div><button class="b d sm" onclick="db.cfg.donos.splice(${i},1);save();rCfg()">Remover</button></div>`).join('')||'<div class="vazio">Nenhum proprietário cadastrado.</div>'}
+function rCfg(){rFb();rInst();$('#loja').value=db.cfg.loja;$('#slg').value=db.cfg.slogan||'';$('#insta').value=db.cfg.insta||'';$('#donos').innerHTML=db.cfg.donos.map((o,i)=>`<div class="cl"><div>${esc(o.nome)}<small style="display:block;color:var(--mut)">${esc(o.tel)}</small></div><button class="b d sm" onclick="delDono(${i})">Remover</button></div>`).join('')||'<div class="vazio">Nenhum proprietário cadastrado.</div>'}
 
 function mkPdf(rows,data,imgs){imgs=imgs||[];
  const E=t=>String(t).replace(/\u00a0/g,' ').replace(/[—–]/g,'-').replace(/[^\x20-\x7e\xa0-\xff]/g,'?').replace(/[\\()]/g,'\\$&');
@@ -2044,7 +2140,7 @@ function mesclarDb(d){
  (d.entradas||[]).forEach(v=>{if(!ee.has(ce(v))){db.entradas.push(v);ee.add(ce(v));n.entradas++}});
  db.entradas.sort((a,b)=>a.ts-b.ts);
  const c=d.cfg||{};
- ['loja','slogan','logo'].forEach(k=>{if(!db.cfg[k]&&c[k])db.cfg[k]=c[k]});
+ ['loja','slogan','logo','insta'].forEach(k=>{if(!db.cfg[k]&&c[k])db.cfg[k]=c[k]});
  (c.donos||[]).forEach(o=>{if(!db.cfg.donos.some(x=>String(x.tel).replace(/\D/g,'')==String(o.tel).replace(/\D/g,'')))db.cfg.donos.push(o)});
  mesclaFiado(d);return n}
 $('#impFile').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
@@ -2159,7 +2255,7 @@ async function fbMesclar(m){fbStatus('Juntando as alterações dos dois aparelho
  Rp.forEach(p=>{if(!ids.has(p.id))db.prods.push(p)});
  db.sales.sort((a,b)=>a.ts-b.ts);db.entradas.sort((a,b)=>a.ts-b.ts);mesclaFiado(d);
  const c=d.cfg||{};db.cfg.donos=db.cfg.donos||[];(c.donos||[]).forEach(o=>{if(!db.cfg.donos.some(x=>x.tel==o.tel&&x.nome==o.nome))db.cfg.donos.push(o)});
- if(!db.cfg.loja&&c.loja)db.cfg.loja=c.loja;if(!db.cfg.slogan&&c.slogan)db.cfg.slogan=c.slogan;if(!db.cfg.logo&&logo)db.cfg.logo=logo;
+ if(!db.cfg.loja&&c.loja)db.cfg.loja=c.loja;if(!db.cfg.slogan&&c.slogan)db.cfg.slogan=c.slogan;if(!db.cfg.insta&&c.insta)db.cfg.insta=c.insta;if(!db.cfg.logo&&logo)db.cfg.logo=logo;
  db.cfg.atualizado=Math.max(Date.now(),m.atualizado+1);salvaLocal();await fbEnviar();location.reload()}
 async function fbSincronizar(){const c=FBc();if(!c||!c.refresh||fbBusy)return;
  try{fbStatus('Sincronizando...');const m=await fbGet('meta'),loc=db.cfg.atualizado||0,tem=db.prods.length||db.sales.length;
