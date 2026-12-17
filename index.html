@@ -1847,11 +1847,12 @@ const Core = (function (root) {
       const base = manual ? (m.itens || []).filter(i => i.preco >= 0) : [];
       const lin = it => `<div class="linha le"><label class="l-nome">Mercadoria<input name="n" value="${esc(it.nome)}" placeholder="Nome da mercadoria" required></label>
           <label>Qtd.<input name="q" inputmode="decimal" value="${String(it.qtd).replace('.', ',')}" required></label>
-          <label>Valor unitário (R$)<input name="p" inputmode="numeric" data-money value="${it.preco ? inputMoney(it.preco) : ''}" placeholder="0,00" required></label>
-          <div class="sub"><span></span><button type="button" class="btn danger sm" data-act="delLinhaE">Remover</button></div></div>`;
+          <label>Valor unitário (R$)<input name="p" inputmode="numeric" data-money value="${it.preco ? inputMoney(it.preco) : ''}" placeholder="0,00" required></label></div>`;
       const corpo = manual
         ? `<div id="lins" class="form">${base.map(lin).join('')}</div>
-           <button type="button" class="btn ghost" data-act="addLinhaE">+ Adicionar mercadoria</button>
+           <div class="row"><button type="button" class="btn ghost" data-act="addLinhaE">+ Adicionar</button>
+             <button type="button" class="btn danger" data-act="remLinhaE">🗑 Remover mercadoria</button></div>
+           <div id="pickRem" class="form" hidden></div>
            ${fixos.length ? `<div class="hint">Desconto da compra mantido: ${fixos.map(i => esc(i.nome) + ' ' + brl(Math.round(i.qtd * i.preco))).join(', ')}</div>` : ''}`
         : `<div class="hint">Compra vinda de uma venda: só data e vencimento podem ser editados.</div>`;
       abrir('✏️ Editar compra', `
@@ -1888,7 +1889,20 @@ const Core = (function (root) {
       };
     },
     addLinhaE() { const f = $('#fc'); f.querySelector('#lins').appendChild(f._lin()); const n = f.querySelectorAll('.le [name=n]'); n[n.length - 1].focus(); },
-    delLinhaE(d, t) { const f = $('#fc'); if (f.querySelectorAll('.le').length <= 1) return toast('A compra precisa ter ao menos uma mercadoria'); t.closest('.le').remove(); },
+    remLinhaE() {
+      const f = $('#fc'), box = f.querySelector('#pickRem'), L = [...f.querySelectorAll('.le')];
+      if (!box.hidden) { box.hidden = true; return; }
+      box.innerHTML = '<div class="hint"><b>Qual mercadoria remover?</b> Toque nela:</div>' + L.map((l, k) => {
+        const n = l.querySelector('[name=n]').value.trim() || 'Mercadoria sem nome', q = l.querySelector('[name=q]').value, p = parseMoney(l.querySelector('[name=p]').value);
+        return `<button type="button" class="btn danger" data-act="pickRemE" data-i="${k}" style="text-align:left">${esc(n)} · ${esc(q)}x${p ? ' · ' + brl(p) : ''}</button>`;
+      }).join('') + (L.length === 1 ? '<div class="hint">Só há uma mercadoria: ela será trocada por uma linha em branco para você preencher outra.</div>' : '');
+      box.hidden = false;
+    },
+    pickRemE(d) {
+      const f = $('#fc'), L = [...f.querySelectorAll('.le')], alvo = L[+d.i]; if (!alvo) return;
+      if (L.length === 1) { alvo.replaceWith(f._lin()); } else alvo.remove();
+      f.querySelector('#pickRem').hidden = true; toast('Mercadoria removida (salve para confirmar)');
+    },
     delMov(d) {
       const m = FD().movs.find(x => x.id === d.id); if (!m) return;
       if (m.saleId || m.tipo === 'compra' && m.vendaId) return toast('Esta compra veio de uma venda. Para desfazer, cancele a venda em “Vendas de hoje”.');
