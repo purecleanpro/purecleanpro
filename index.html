@@ -554,7 +554,7 @@ $('#repOk').onclick=()=>{const p=db.prods.find(x=>x.id==repId),q=+$('#repQ').val
  db.entradas.push({ts:Date.now(),pid:p.id,ref:p.ref,marca:p.marca,qtd:q,custo:p.compra});save();$('#rep').classList.remove('on');repId=null;rProd()};
 $('#repQ').onkeydown=e=>{if(e.key=='Enter'){e.preventDefault();$('#repOk').click()}};
 function edit(id){show('prod');const p=db.prods.find(x=>x.id==id),f=$('#fp');f.pid.value=id;['ref','marca','desc','qtd','compra','venda','ideal'].forEach(k=>f[k].value=(k=='compra'||k=='venda')?fm(p[k]):p[k]);foto=p.foto||'';$('#pv').innerHTML=foto?`<img class="pv" src="${foto}" alt="">`:'';$('#fTit').textContent='Editar produto';scrollTo({top:0,behavior:'smooth'})}
-function del(id){const p=db.prods.find(x=>x.id==id);if(p&&confirm('Excluir o produto "'+p.ref+' ('+p.marca+')"? O histórico de vendas é mantido e o produto vai para a Lixeira.')){lixoAdd('prod',p.ref+' ('+p.marca+')',p);db.prods=db.prods.filter(x=>x.id!=id);if($('#fp').pid.value==id)limpa();cart=cart.filter(c=>c.pid!=id);save();show($('section.on').id)}}
+function del(id){const p=db.prods.find(x=>x.id==id);if(p&&confirm('Excluir o produto "'+p.ref+' ('+p.marca+')"? O histórico de vendas é mantido e o produto vai para a Lixeira.')){cart=cart.filter(c=>c.pid!=id);lixoAdd('prod',p.ref+' ('+p.marca+')',p);db.prods=db.prods.filter(x=>x.id!=id);if($('#fp').pid.value==id)limpa();cart=cart.filter(c=>c.pid!=id);save();show($('section.on').id)}}
 
 /* vendas */
 let cart=[];
@@ -577,7 +577,8 @@ function rCart(){cNomesLista();
  const sub=cartTotal(),dd=descVal();$('#sumv').innerHTML=dd?`<div class="cl"><span>Subtotal</span><span>${R(sub)}</span></div><div class="cl"><span>Desconto</span><span>− ${R(dd)}</span></div>`:'';$('#total').textContent=R(r2(sub-dd));$('#parcW').hidden=$('input[name=pg]:checked').value!='cre';const isF=$('input[name=pg]:checked').value=='fia';$('#fiW').hidden=!isF;$('#cNome').parentElement.hidden=$('#cTel').parentElement.hidden=isF;if(isF)fiadoSel();syncPc()}
 function syncPc(){$$('#pg .pc').forEach(b=>{const c=cart.find(x=>x.pid==b.dataset.id);b.classList.toggle('sel',!!c);b.querySelector('.pq').textContent=c?c.qtd:''})}
 $('#fin').onclick=()=>{
- if(!cart.length)return alert('Adicione ao menos um produto.');
+ cart=cart.filter(c=>db.prods.some(p=>p.id==c.pid));
+if(!cart.length)return alert('Adicione ao menos um produto.');
  const pay=$('input[name=pg]:checked').value,items=cart.map(c=>{const p=db.prods.find(x=>x.id==c.pid);return {pid:p.id,ref:p.ref,marca:p.marca,qtd:c.qtd,preco:p.venda,custo:p.compra}});
  if(items.some(i=>i.qtd>db.prods.find(p=>p.id==i.pid).qtd))return alert('Estoque insuficiente para algum item.');
  let fc=null;if(pay=='fia'){fc=FP.cli($('#fCli').value);if(!fc)return alert('Escolha o cliente do fiado ou cadastre um novo.');if(!$('#fVenc').value)return alert('Informe a data de vencimento do fiado.')}
@@ -1148,7 +1149,7 @@ const Core = (function (root) {
         ${ps.length ? ps.map(m => `<div class="item" data-act="cliente" data-id="${m.clienteId}" role="button" tabindex="0">
           <div class="av">${icone(m.forma)}</div>
           <div class="mid"><b>${esc((cli(m.clienteId) || {}).nome || '—')}</b><small>${fdata(m.data)} · ${rotulo(m.forma)}</small></div>
-          <div class="end"><b class="ok">+ ${brl(m.valor)}</b></div></div>`).join('')
+          <div class="end"><b class="ok">+ ${brl(m.valor)}</b></div><button class="mini" data-act="editMov" data-de="rec" data-id="${m.id}" title="Editar pagamento" style="background:none;border:0;font-size:1.05rem;cursor:pointer;padding:6px">✏️</button></div>`).join('')
           : '<div class="empty">Nenhum recebimento neste filtro.</div>'}
       </div>`;
   }
@@ -1201,8 +1202,9 @@ const Core = (function (root) {
       || `<li><span style="color:var(--txt)">${esc(m.desc || 'Compra')}</span></li>`;
     const sit = m.quitada
       ? `<small class="ok"><b>✅ CONTA PAGA</b>${m.quitadaEm ? ' em ' + fdata(m.quitadaEm) : ''}</small>`
-      : `<small class="warn">${m.pago > 0 ? `Já pago ${brl(m.pago)} · ` : ''}Falta ${brl(m.resta)} · vence ${fdata(m.venc)}</small>`;
+      : `<small class="warn">${m.pago > 0 ? `<span style="color:#0a8f4f;font-weight:700">Já pago ${brl(m.pago)}</span> · ` : ''}<span style="color:#d00000;font-weight:700">Falta ${brl(m.resta)}</span> · vence ${fdata(m.venc)}</small>`;
     return `<div class="compra ${m.quitada ? 'paga' : ''}"><div class="top"><b>📅 ${fdata(m.data)}</b><b>${brl(m.valor)}</b>
+      <button class="mini" data-act="editCompra" data-id="${m.id}" title="Editar compra">✏️</button>
       <button class="mini" data-act="delMov" data-id="${m.id}" title="Excluir compra">🗑</button></div>
       <ul class="itens">${itens}</ul>${sit}</div>`;
   }
@@ -1239,9 +1241,10 @@ const Core = (function (root) {
       <h3 class="sec">💰 Pagamentos (${pagos.length})</h3>
       ${pagos.length ? [...pagos].reverse().map(m => `
         <div class="mov"><div class="mid"><b>${icone(m.forma)} ${fdata(m.data)} · ${rotulo(m.forma)}</b>
-          <small>Restante após este pagamento: <b>${brl(Math.max(0, m.saldoApos))}</b>${m.obs ? ' · ' + esc(m.obs) : ''}</small></div>
+          <small>Restante após este pagamento: <b style="color:#1b6fd0">${brl(Math.max(0, m.saldoApos))}</b>${m.obs ? ' · ' + esc(m.obs) : ''}</small></div>
           <div class="v ok">− ${brl(m.valor)}</div>
           <button class="mini" data-act="comprovante" data-id="${id}" data-ate="${m.id}" title="Comprovante até este pagamento">📄</button>
+          <button class="mini" data-act="editMov" data-id="${m.id}" title="Editar data e valor">✏️</button>
           <button class="mini" data-act="delMov" data-id="${m.id}" title="Estornar">🗑</button></div>`).join('')
         : '<div class="empty">Nenhum pagamento ainda.</div>'}
       <div class="row" style="margin-top:18px"><button class="btn ghost sm" data-act="editarCliente" data-id="${id}">✏️ Editar cadastro</button>
@@ -1811,6 +1814,81 @@ const Core = (function (root) {
       f.dispatchEvent(new Event('input'));
     },
     prazo(d) { const f = $('#f'); f.venc.value = addDias(f.data.value, Number(d.n)); },
+    editMov(d) {
+      const m = FD().movs.find(x => x.id === d.id); if (!m || m.tipo !== 'pagamento') return;
+      abrir('✏️ Editar pagamento', `
+        <form id="fe" class="form">
+          <div class="hint">${esc((cli(m.clienteId) || {}).nome || '')} · ${icone(m.forma)} ${rotulo(m.forma)}</div>
+          <label>Data do pagamento<input type="date" name="data" value="${m.data}" max="${hoje()}" required></label>
+          <label>Forma de pagamento<select name="forma">${Object.keys(FORMAS).map(k => `<option value="${k}" ${k === m.forma ? 'selected' : ''}>${FORMAS[k]}</option>`).join('')}</select></label>
+          <label>Valor pago (R$)<input name="valor" inputmode="numeric" data-money required value="${inputMoney(m.valor)}" placeholder="0,00"></label>
+          <button class="btn green block">Salvar alterações</button>
+          <button type="button" class="btn ghost" data-act="voltar" data-id="${d.de === 'rec' ? '' : m.clienteId}">Cancelar</button>
+        </form>`);
+      const form = $('#fe');
+      form.onsubmit = e => {
+        e.preventDefault();
+        const f = new FormData(form), valor = parseMoney(f.get('valor')), data = f.get('data');
+        if (valor <= 0) return toast('Informe o valor pago');
+        if (!data || data > hoje()) return toast('Informe uma data válida (não pode ser futura)');
+        const todos = FD().movs.filter(x => x.clienteId === m.clienteId);
+        const dev = somar(todos.filter(x => x.tipo === 'compra')), pg = somar(todos.filter(x => x.tipo === 'pagamento')) - m.valor + valor;
+        if (pg > dev) return toast('Valor maior que a dívida do cliente (' + brl(dev - (pg - valor)) + ' em aberto)');
+        m.valor = valor; m.data = data; if (f.get('forma')) m.forma = f.get('forma');
+        if (m.forma !== 'avista') { delete m.entregue; delete m.troco; }
+        if (m.entregue) { if (m.entregue >= valor) m.troco = m.entregue - valor; else { delete m.entregue; delete m.troco; } }
+        salvar(); toast('Pagamento atualizado'); voltar(d.de === 'rec' ? null : m.clienteId);
+      };
+    },
+    editCompra(d) {
+      const m = FD().movs.find(x => x.id === d.id); if (!m || m.tipo !== 'compra') return;
+      const manual = !m.saleId && !m.vendaId;
+      const fixos = manual ? (m.itens || []).filter(i => i.preco < 0) : [];
+      const base = manual ? (m.itens || []).filter(i => i.preco >= 0) : [];
+      const lin = it => `<div class="linha le"><label class="l-nome">Mercadoria<input name="n" value="${esc(it.nome)}" placeholder="Nome da mercadoria" required></label>
+          <label>Qtd.<input name="q" inputmode="decimal" value="${String(it.qtd).replace('.', ',')}" required></label>
+          <label>Valor unitário (R$)<input name="p" inputmode="numeric" data-money value="${it.preco ? inputMoney(it.preco) : ''}" placeholder="0,00" required></label>
+          <div class="sub"><span></span><button type="button" class="btn danger sm" data-act="delLinhaE">Remover</button></div></div>`;
+      const corpo = manual
+        ? `<div id="lins" class="form">${base.map(lin).join('')}</div>
+           <button type="button" class="btn ghost" data-act="addLinhaE">+ Adicionar mercadoria</button>
+           ${fixos.length ? `<div class="hint">Desconto da compra mantido: ${fixos.map(i => esc(i.nome) + ' ' + brl(Math.round(i.qtd * i.preco))).join(', ')}</div>` : ''}`
+        : `<div class="hint">Compra vinda de uma venda: só data e vencimento podem ser editados.</div>`;
+      abrir('✏️ Editar compra', `
+        <form id="fc" class="form">
+          <div class="hint">${esc((cli(m.clienteId) || {}).nome || '')}</div>
+          <label>Data da compra<input type="date" name="data" value="${m.data}" required></label>
+          <label>Vencimento<input type="date" name="venc" value="${m.venc || m.data}" required></label>
+          ${corpo}
+          <button class="btn green block">Salvar alterações</button>
+          <button type="button" class="btn ghost" data-act="voltar" data-id="${m.clienteId}">Cancelar</button>
+        </form>`);
+      const form = $('#fc');
+      form._lin = () => { const w = document.createElement('div'); w.innerHTML = lin({ nome: '', qtd: 1, preco: 0 }); return w.firstElementChild; };
+      form.onsubmit = e => {
+        e.preventDefault();
+        const data = form.data.value, venc = form.venc.value;
+        if (!data || !venc) return toast('Informe as datas');
+        if (venc < data) return toast('O vencimento não pode ser antes da compra');
+        let itens = m.itens, valor = m.valor;
+        if (manual) {
+          const novos = [...form.querySelectorAll('.le')].map(l => ({ nome: l.querySelector('[name=n]').value.trim(), qtd: parseFloat(String(l.querySelector('[name=q]').value).replace(',', '.')), preco: parseMoney(l.querySelector('[name=p]').value) }));
+          if (!novos.length) return toast('A compra precisa ter ao menos uma mercadoria');
+          if (novos.some(i => !i.nome || !(i.qtd > 0) || !(i.preco > 0))) return toast('Preencha nome, quantidade e valor de todas as mercadorias');
+          itens = novos.concat(fixos);
+          valor = itens.reduce((s, i) => s + Math.round(i.qtd * i.preco), 0);
+          if (valor <= 0) return toast('O total da compra deve ser maior que zero');
+          const todos = FD().movs.filter(x => x.clienteId === m.clienteId);
+          const dev = somar(todos.filter(x => x.tipo === 'compra')) - m.valor + valor, pg = somar(todos.filter(x => x.tipo === 'pagamento'));
+          if (dev < pg) return toast('Total menor que o já pago pelo cliente (' + brl(pg) + ')');
+        }
+        m.data = data; m.venc = venc;
+        if (manual) { m.itens = itens; m.valor = valor; m.desc = itens.map(i => `${fmtQtd(i.qtd)}x ${i.nome}`).join(', '); }
+        salvar(); toast('Compra atualizada'); voltar(m.clienteId);
+      };
+    },
+    addLinhaE() { const f = $('#fc'); f.querySelector('#lins').appendChild(f._lin()); const n = f.querySelectorAll('.le [name=n]'); n[n.length - 1].focus(); },
+    delLinhaE(d, t) { const f = $('#fc'); if (f.querySelectorAll('.le').length <= 1) return toast('A compra precisa ter ao menos uma mercadoria'); t.closest('.le').remove(); },
     delMov(d) {
       const m = FD().movs.find(x => x.id === d.id); if (!m) return;
       if (m.saleId || m.tipo === 'compra' && m.vendaId) return toast('Esta compra veio de uma venda. Para desfazer, cancele a venda em “Vendas de hoje”.');
@@ -2242,12 +2320,16 @@ async function fbEnviar(){const c=FBc();if(!c||!c.refresh||fbBusy)return;fbBusy=
   if(logo){const g=logo.length+':'+logo.slice(-24);if(fbSig.__logo!==g){await fbPut('logo',logo);fbSig.__logo=g}}
   await fbPut('dados',d);await fbPut('meta',{atualizado:db.cfg.atualizado});FB.set({...FBc(),ok:1,ult:db.cfg.atualizado});fbUlt=Date.now();fbStatus('Sincronizado às '+agoraH()+'.')}
  catch(e){fbStatus(e.expirou?e.message:'Não foi possível enviar: '+e.message,true)}fbBusy=false}
+function fbRecarrega(){/* aplica os dados da nuvem sem sair da tela em que o usuario esta */
+ try{const n=JSON.parse(localStorage.getItem('estq1'));if(!n)throw 0;n.prods=n.prods||[];n.sales=n.sales||[];n.entradas=n.entradas||[];n.cfg=n.cfg||{donos:[]};n.cfg.donos=n.cfg.donos||[];migExc(n.cfg);
+  const y=window.scrollY,t=window.aba||'inicio';db=n;show(t,true);rLogo();rFb();scrollTo(0,y);fbStatus('Sincronizado às '+agoraH()+'.')}
+ catch(e){location.reload()}}
 async function fbBaixar(m){fbStatus('Baixando da nuvem...');const d=await fbGet('dados');if(!d)throw new Error('A nuvem está vazia.');
  const fotos=(await fbGet('fotos'))||{},logo=d.cfg&&d.cfg.logo?await fbGet('logo'):'';
  d.prods=(d.prods||[]).map(p=>({...p,foto:fotos[p.id]||''}));d.sales=d.sales||[];d.entradas=d.entradas||[];d.cfg=d.cfg||{};d.cfg.donos=d.cfg.donos||[];
  if(logo)d.cfg.logo=logo;else delete d.cfg.logo;d.cfg.atualizado=m.atualizado;
  try{localStorage.setItem('estq1',JSON.stringify(d))}catch(e){throw new Error('Sem espaço neste aparelho para guardar os dados da nuvem.')}
- FB.set({...FBc(),ok:1,ult:m.atualizado});location.reload()}
+ FB.set({...FBc(),ok:1,ult:m.atualizado});fbRecarrega()}
 async function fbMesclar(m){fbStatus('Juntando as alterações dos dois aparelhos...');
  const d=await fbGet('dados');if(!d)throw new Error('A nuvem está vazia.');
  const fotos=(await fbGet('fotos'))||{},logo=d.cfg&&d.cfg.logo?await fbGet('logo'):'';
@@ -2264,7 +2346,7 @@ async function fbMesclar(m){fbStatus('Juntando as alterações dos dois aparelho
  db.sales.sort((a,b)=>a.ts-b.ts);db.entradas.sort((a,b)=>a.ts-b.ts);mesclaFiado(d);
  const c=d.cfg||{};db.cfg.donos=db.cfg.donos||[];(c.donos||[]).forEach(o=>{if(!db.cfg.donos.some(x=>x.tel==o.tel&&x.nome==o.nome))db.cfg.donos.push(o)});
  if(!db.cfg.loja&&c.loja)db.cfg.loja=c.loja;if(!db.cfg.slogan&&c.slogan)db.cfg.slogan=c.slogan;if(!db.cfg.insta&&c.insta)db.cfg.insta=c.insta;if(!db.cfg.logo&&logo)db.cfg.logo=logo;
- db.cfg.atualizado=Math.max(Date.now(),m.atualizado+1);salvaLocal();await fbEnviar();location.reload()}
+ db.cfg.atualizado=Math.max(Date.now(),m.atualizado+1);salvaLocal();await fbEnviar();fbRecarrega()}
 async function fbSincronizar(){const c=FBc();if(!c||!c.refresh||fbBusy)return;
  try{fbStatus('Sincronizando...');const m=await fbGet('meta'),loc=db.cfg.atualizado||0,tem=db.prods.length||db.sales.length;
   if(!m||!m.atualizado){FB.set({...c,ok:1});return await fbEnviar()}
