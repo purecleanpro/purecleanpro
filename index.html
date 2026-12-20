@@ -431,7 +431,8 @@ html{-webkit-text-size-adjust:100%}
   <div style="margin:14px 0 10px"><span style="font-size:13px;color:var(--mut)">Ao importar, o que fazer com os dados deste aparelho?</span>
    <div class="pay" style="margin-top:6px"><label><input type="radio" name="impModo" value="mesclar" checked>Mesclar<small style="display:block;opacity:.8">junta com o que já existe</small></label><label><input type="radio" name="impModo" value="substituir">Substituir<small style="display:block;opacity:.8">apaga e usa só o arquivo</small></label></div></div>
   <div class="row"><button class="b" id="expBtn" type="button">Exportar tudo</button><label class="b" style="margin:0;cursor:pointer;display:inline-block;background:var(--blue);color:#fff;border-radius:6px;padding:10px 16px;font-weight:600;font-size:inherit">Importar tudo<input type="file" id="impFile" accept=".json,.estq,application/json,text/plain,.pdf,application/pdf" hidden></label></div>
-  <p class="dica" id="impSt" style="margin:10px 0 0"></p></div>
+  <div style="margin:16px 0 0"><button class="b" id="snVer" type="button" style="width:100%">Cópias automáticas deste aparelho</button><div id="snL" hidden></div></div>
+  <p class="dica" id="impSt style="margin:10px 0 0"></p></div>
  <div class="card"><h2>Proprietários</h2><label>Instagram da empresa (aparece no rodapé do comprovante)<input id="insta" placeholder="@suaempresa" autocapitalize="none" autocorrect="off"></label><p class="dica">Eles recebem o resumo das vendas no WhatsApp.</p>
   <div class="fg"><label>Nome<input id="dNome"></label><label>WhatsApp com DDD<input id="dTel" inputmode="tel" placeholder="(11) 99999-9999"></label></div>
   <button class="b" id="addDono">Adicionar proprietário</button><div id="donos" style="margin-top:12px"></div></div>
@@ -483,9 +484,24 @@ const lsGet=()=>{const n=JSON.parse(localStorage.getItem(LSK));if(n&&Array.isArr
 function fotoSync(prods){return idbQ=idbQ.then(async()=>{if(!idbDb||!idbReady)return;const P=prods||db.prods,want={},put={},del=[];P.forEach(p=>{if(p.foto)want[p.id]=p.foto});
  for(const k in want)if(idbMap[k]!==want[k])put[k]=want[k];for(const k in idbMap)if(!(k in want))del.push(k);
  if(!Object.keys(put).length&&!del.length)return;
- try{await idbSync(idbDb,put,del);Object.assign(idbMap,put);del.forEach(k=>delete idbMap[k]);salvaLocal(true)}catch(e){}}).catch(()=>{})}
-async function fotoInit(){try{idbDb=await idbOpen();const all=await idbAll(idbDb);Object.assign(idbMap,all);db.prods.forEach(p=>{if(!p.foto&&all[p.id])p.foto=all[p.id]});idbReady=true;await fotoSync();salvaLocal(true);rAll();try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}}catch(e){idbDb=null}idbHydRes()}
-const salvaLocal=x=>{try{localStorage.setItem(LSK,lsStr(db));if(x!==true)fotoSync()}catch(e){alert('Sem espaço para salvar. Use fotos menores ou remova produtos antigos.')}};
+ try{const ks=Object.keys(put);for(let i=0;i<ks.length;i+=6){const part={};ks.slice(i,i+6).forEach(k=>part[k]=put[k]);await idbSync(idbDb,part,[]);Object.assign(idbMap,part)}
+  if(del.length){await idbSync(idbDb,{},del);del.forEach(k=>delete idbMap[k])}
+  try{localStorage.setItem(LSK,lsStr(db))}catch(e){}}catch(e){window.fotoErro=e&&e.name}}).catch(()=>{})}
+async function fotoInit(){try{idbDb=await idbOpen();const all=await idbAll(idbDb);Object.assign(idbMap,all);db.prods.forEach(p=>{if(!p.foto&&all[p.id])p.foto=all[p.id]});idbReady=true;await fotoSync();salvaLocal(true);limpaLegado();rAll();try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}}catch(e){idbDb=null}idbHydRes()}
+/* PROTEÇÃO CONTRA SOBRESCREVER COM VAZIO + cópias automáticas deste aparelho */
+const dbVazio=x=>!x||(!((x.prods||[]).length)&&!((x.sales||[]).length)&&!((x.entradas||[]).length)&&!(((x.fiado||{}).clientes||[]).length)&&!(((x.fiado||{}).movs||[]).length));
+const SNK='jls_snap_'+LSK;
+function snapLer(){try{return JSON.parse(localStorage.getItem(SNK)||'[]')}catch(e){return[]}}
+function snapLocal(motivo){try{if(dbVazio(db))return;const d=JSON.parse(JSON.stringify(db));d.prods.forEach(p=>{p.foto=''});if(d.cfg)delete d.cfg.logo;
+ const js=JSON.stringify(d);if(js.length>700000)return;let L=snapLer();L.unshift({ts:Date.now(),motivo,d});L=L.slice(0,2);
+ while(L.length){try{localStorage.setItem(SNK,JSON.stringify(L));return}catch(e){L.pop()}}}catch(e){}}
+function snapDia(){try{const h=new Date().toISOString().slice(0,10),k='jls_snapd_'+LSK;if(localStorage.getItem(k)===h||dbVazio(db))return;snapLocal('automática do dia');localStorage.setItem(k,h)}catch(e){}}
+const semEsp=()=>alert('Sem espaço para salvar. Use fotos menores ou remova produtos antigos.'+(window.fotoErro?' ('+window.fotoErro+')':''));
+const salvaLocal=x=>{try{localStorage.setItem(LSK,lsStr(db));if(x!==true)fotoSync()}catch(e){
+ /* cheio: passa as fotos para o armazenamento grande primeiro e tenta de novo, sem as fotos no espaço pequeno */
+ if(x!==true&&idbDb&&idbReady)fotoSync().then(()=>{try{localStorage.setItem(LSK,lsStr(db))}catch(e2){semEsp()}});else semEsp()}};
+/* sobra de versões antigas: a chave 'estq1' ainda guardava fotos e ocupava o espaço pequeno; tira só as fotos, os dados ficam */
+function limpaLegado(){try{if(LSK==='estq1')return;const old=localStorage.getItem('estq1');if(!old||old.length<200000)return;const o=JSON.parse(old);if(o&&Array.isArray(o.prods)){o.prods.forEach(p=>{p.foto=''});if(o.cfg)delete o.cfg.logo;localStorage.setItem('estq1',JSON.stringify(o))}}catch(e){}}
 const save=()=>{db.cfg.atualizado=Date.now();salvaLocal();if(window.fbAgenda)fbAgenda()};
 const R=n=>(+n||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -2385,15 +2401,25 @@ function mesclarDb(d){
  ['loja','slogan','logo','insta'].forEach(k=>{if(!db.cfg[k]&&c[k])db.cfg[k]=c[k]});
  (c.donos||[]).forEach(o=>{if(!db.cfg.donos.some(x=>String(x.tel).replace(/\D/g,'')==String(o.tel).replace(/\D/g,'')))db.cfg.donos.push(o)});
  mesclaFiado(d);ajustaVinculos();return n}
+function snapLista(){const L=$('#snL'),A=snapLer();
+ L.innerHTML=A.length?'<p class="dica" style="margin:10px 0 4px">O sistema guarda aqui uma cópia por dia e antes de qualquer troca de dados. Restaurar traz de volta os produtos, vendas e Fiado dessa cópia (as fotos que já estão no aparelho ficam).</p>'+A.map((s,i)=>'<div class="row" style="align-items:center;margin:8px 0"><div style="flex:1;font-size:14px"><b>'+new Date(s.ts).toLocaleString('pt-BR')+'</b><br><span style="font-size:12px;color:var(--mut)">'+s.motivo+' · '+s.d.prods.length+' produto(s), '+s.d.sales.length+' venda(s)</span></div><button class="b" data-snr="'+i+'" type="button">Restaurar</button></div>').join(''):'<p class="dica" style="margin:10px 0 0">Ainda não há cópias neste aparelho. A primeira é feita automaticamente quando o sistema tiver dados.</p>'}
+$('#snVer').onclick=()=>{const L=$('#snL');L.hidden=!L.hidden;if(!L.hidden)snapLista()};
+$('#snL').onclick=async e=>{const b=e.target.closest('[data-snr]');if(!b)return;const s=snapLer()[+b.dataset.snr];if(!s)return;
+ if(!confirm('Restaurar a cópia de '+new Date(s.ts).toLocaleString('pt-BR')+'?\n\nNa cópia: '+s.d.prods.length+' produto(s) e '+s.d.sales.length+' venda(s).\nAgora: '+db.prods.length+' produto(s) e '+db.sales.length+' venda(s).\n\nOs dados atuais serão guardados como cópia antes de trocar.'))return;
+ try{snapLocal('antes de restaurar cópia');const d=JSON.parse(JSON.stringify(s.d)),cur=new Map(db.prods.map(p=>[p.id,p.foto]));
+  d.prods=d.prods.map(p=>({...p,foto:cur.get(p.id)||''}));d.cfg=d.cfg||{};if(db.cfg.logo)d.cfg.logo=db.cfg.logo;d.cfg.atualizado=Date.now();
+  await fotoSync(d.prods);localStorage.setItem(LSK,lsStr(d));fbRecarrega();if(window.fbAgenda)fbAgenda();alert('Cópia restaurada.')}catch(x){alert('Não foi possível restaurar: sem espaço neste aparelho.')}};
+snapDia();
 $('#impFile').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
  const pdf=/\.pdf$/i.test(f.name)||f.type=='application/pdf',r=new FileReader(),modo=document.querySelector('input[name=impModo]:checked').value;
  r.onload=()=>{let d;try{d=lerImport(r.result)}catch(x){return alert('Arquivo inválido. Use um arquivo gerado por "Exportar tudo" (ou um PDF de backup deste sistema).')}
   d.cfg=d.cfg||{loja:'',donos:[]};d.cfg.donos=d.cfg.donos||[];d.entradas=d.entradas||[];
+  if(modo=='substituir'&&dbVazio(d)&&!dbVazio(db))return alert('Este arquivo está vazio (sem produtos e vendas). Nada foi alterado.');
   const aviso1=modo=='substituir'?'Isso SUBSTITUI todos os dados deste aparelho pelos do arquivo.':'Isso MESCLA o arquivo com os dados deste aparelho: o que já existe é mantido e só entra o que está faltando (produtos com o mesmo código ficam como estão aqui).';
   if(!confirm('Importar este arquivo?\n\nNo arquivo: '+resumoDb(d)+'\n\n'+aviso1+'\nSe quiser guardar os dados atuais, cancele e use "Exportar tudo" antes.'))return;
   const antes=JSON.stringify(db);let msg;
   try{
-   if(modo=='substituir'){db=d;msg='Dados substituídos com sucesso!'}
+   if(modo=='substituir'){snapLocal('antes de importar arquivo');db=d;msg='Dados substituídos com sucesso!'}
    else{const n=mesclarDb(d);msg='Mesclagem concluída: '+n.prods+' produto(s) novo(s), '+n.fotos+' foto(s) adicionada(s), '+n.vendas+' venda(s) e '+n.entradas+' entrada(s) de estoque.'}
    db.cfg.atualizado=Date.now();localStorage.setItem(LSK,lsStr(db))
   }catch(x){db=JSON.parse(antes);return alert('Este aparelho não tem espaço para guardar todos os dados e fotos. Nada foi alterado. Libere espaço no navegador e tente de novo.')}
@@ -2476,7 +2502,8 @@ const fbGet=async p=>fbJson(await fbU(p));
 const fbPut=async(p,v)=>fbJson(await fbU(p),{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(v)});
 function fbAgenda(){if(!fbOn())return;clearTimeout(fbTimer);fbTimer=setTimeout(()=>fbEnviar(),2500)}
 async function fbEnviar(){await idbHyd;const c=FBc();if(!c||!c.refresh||fbBusy)return false;fbBusy=true;let okEnv=false;
- try{fbStatus('Enviando para a nuvem...');if(!db.cfg.atualizado){db.cfg.atualizado=Date.now();salvaLocal()}
+ try{if(dbVazio(db)){fbStatus('Proteção: este aparelho está sem produtos e vendas, então NADA foi enviado e a nuvem foi mantida. Use "Só baixar neste aparelho" ou restaure um backup.',true);fbBusy=false;return false}
+  fbStatus('Enviando para a nuvem...');if(!db.cfg.atualizado){db.cfg.atualizado=Date.now();salvaLocal()}
   const d=JSON.parse(JSON.stringify(db)),fotos={};d.prods.forEach(p=>{if(p.foto){fotos[p.id]=p.foto;p.foto='1'}});const logo=d.cfg.logo||'';d.cfg.logo=logo?'1':'';
   for(const id in fotos){const g=fotos[id].length+':'+fotos[id].slice(-24);if(fbSig[id]!==g){await fbPut('fotos/'+id,fotos[id]);fbSig[id]=g}}
   if(logo){const g=logo.length+':'+logo.slice(-24);if(fbSig.__logo!==g){await fbPut('logo',logo);fbSig.__logo=g}}
@@ -2484,7 +2511,7 @@ async function fbEnviar(){await idbHyd;const c=FBc();if(!c||!c.refresh||fbBusy)r
  catch(e){fbStatus(e.expirou?e.message:'Não foi possível enviar: '+e.message,true)}fbBusy=false;return okEnv}
 const fbDataBk=x=>x.slice(8,10)+'/'+x.slice(5,7)+'/'+x.slice(0,4)+(x.length>10?' (antes de restaurar)':'');
 const fbBkChaves=async()=>Object.keys(await fbJson((await fbU('backups')).replace('.json?','.json?shallow=true&'))||{}).sort();
-async function fbBackupDia(forcar,suf){const c=FBc();if(!c||!c.refresh||!c.ok)return false;const dia=dkey(Date.now());let u='';try{u=localStorage.getItem('jls_bkn_'+LSK)||''}catch(e){}
+async function fbBackupDia(forcar,suf){const c=FBc();if(!c||!c.refresh||!c.ok||dbVazio(db))return false;const dia=dkey(Date.now());let u='';try{u=localStorage.getItem('jls_bkn_'+LSK)||''}catch(e){}
  if(!forcar&&u===dia)return false;
  const d=JSON.parse(JSON.stringify(db));d.prods.forEach(p=>{p.foto=p.foto?'1':''});if(d.cfg.logo)d.cfg.logo='1';
  await fbPut('backups/'+dia+(suf||''),d);try{localStorage.setItem('jls_bkn_'+LSK,dia)}catch(e){}if(!suf)rBkAviso();
@@ -2495,8 +2522,9 @@ async function fbBkLista(){const L=$('#fbBkL');L.textContent='Carregando...';
  catch(e){L.textContent='Não foi possível carregar: '+e.message}}
 async function fbBkRestaura(x){if(fbBusy)return alert('Aguarde a sincronização terminar.');
  try{fbStatus('Baixando backup...');const d=await fbGet('backups/'+x);if(!d)throw new Error('Backup vazio.');d.prods=d.prods||[];d.sales=d.sales||[];d.entradas=d.entradas||[];
+  if(dbVazio(d))throw new Error('Este backup está vazio (sem produtos e vendas). Nada foi alterado.');
   if(!confirm('Restaurar o backup de '+fbDataBk(x)+'?\n\nNo backup: '+d.prods.length+' produto(s) e '+d.sales.length+' venda(s).\nAgora: '+db.prods.length+' produto(s) e '+db.sales.length+' venda(s).\n\nOs dados atuais serão substituídos, mas antes guardo uma cópia deles na lista ("antes de restaurar").'))return fbStatus('Restauração cancelada.');
-  await fbBackupDia(true,'-antes');
+  snapLocal('antes de restaurar backup da nuvem');await fbBackupDia(true,'-antes');
   const fotos=(await fbGet('fotos'))||{},cur=new Map(db.prods.map(p=>[p.id,p.foto]));
   d.prods=d.prods.map(p=>({...p,foto:cur.get(p.id)||fotos[p.id]||''}));d.cfg=d.cfg||{};d.cfg.donos=d.cfg.donos||[];if(db.cfg.logo)d.cfg.logo=db.cfg.logo;else delete d.cfg.logo;d.cfg.atualizado=Date.now();
   await fotoSync(d.prods);localStorage.setItem(LSK,lsStr(d));fbRecarrega();await fbEnviar();fbStatus('Backup de '+fbDataBk(x)+' restaurado.');fbBkLista()}
@@ -2516,10 +2544,12 @@ function fbRecarrega(){/* aplica os dados da nuvem sem sair da tela em que o usu
   const y=window.scrollY,t=window.aba||'inicio';db=n;ajustaVinculos();show(t,true);rLogo();rFb();scrollTo(0,y);fbStatus('Sincronizado às '+agoraH()+'.')}
  catch(e){location.reload()}}
 async function fbBaixar(m){fbStatus('Baixando da nuvem...');const d=await fbGet('dados');if(!d)throw new Error('A nuvem está vazia.');
+ if(dbVazio(d))throw new Error(dbVazio(db)?'A nuvem está sem produtos e vendas. Nada foi baixado.':'A nuvem está sem produtos e vendas, mas este aparelho tem dados. Nada foi apagado. Use "Exportar tudo" para guardar e depois restaure um backup.');
+ snapLocal('antes de baixar da nuvem');
  const fotos=(await fbGet('fotos'))||{},logo=d.cfg&&d.cfg.logo?await fbGet('logo'):'';
  d.prods=(d.prods||[]).map(p=>({...p,foto:fotos[p.id]||''}));d.sales=d.sales||[];d.entradas=d.entradas||[];d.cfg=d.cfg||{};d.cfg.donos=d.cfg.donos||[];
  if(logo)d.cfg.logo=logo;else delete d.cfg.logo;d.cfg.atualizado=m.atualizado;
- try{await fotoSync(d.prods);localStorage.setItem(LSK,lsStr(d))}catch(e){throw new Error('Sem espaço neste aparelho para guardar os dados da nuvem.')}
+ try{await fotoSync(d.prods);localStorage.setItem(LSK,lsStr(d))}catch(e){throw new Error('Sem espaço neste aparelho para guardar os dados da nuvem.'+(e&&e.name?' ('+e.name+')':''))}
  FB.set({...FBc(),ok:1,ult:m.atualizado});fbRecarrega()}
 async function fbMesclar(m){fbStatus('Juntando as alterações dos dois aparelhos...');
  const d=await fbGet('dados');if(!d)throw new Error('A nuvem está vazia.');
